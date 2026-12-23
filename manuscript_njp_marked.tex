@@ -1,0 +1,488 @@
+% New Journal of Physics revised manuscript (Blue-Marked Revision Version).
+% Based on the IOP Publishing official iopjournal class.
+% Companion clean version: manuscript_njp.tex.
+\RequirePackage{fix-cm}
+\documentclass[12pt]{iopjournal}
+\setlength{\voffset}{0pt}
+\usepackage{amsmath,amssymb}
+\usepackage{dcolumn,siunitx,upgreek,braket,longtable,bm,array,booktabs}
+\usepackage{xspace}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=20mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+
+% Marked version: all revised/new passages rendered in blue text.
+\newcommand{\rev}[1]{{\color{blue}#1}}
+\newcommand{\revsec}[1]{\texorpdfstring{\rev{#1}}{#1}}
+\newenvironment{revision}{\color{blue}}{}
+
+\hypersetup{colorlinks=true,allcolors=blue,pdftitle={Light field evolution in N2+ air-laser system}}
+\setlength{\emergencystretch}{2em}
+\linespread{1.04}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\fancyhfoffset[L]{0pt}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily New Journal of Physics}
+\fancyhead[R]{\small Dong et al.}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\author}[1]{\par\vspace{5mm}{\normalsize\raggedright #1\par}\vspace{3mm}}
+\renewcommand{\affil}[1]{\par{\fontsize{10}{12}\selectfont\raggedright #1\par}}
+\renewcommand{\email}[1]{\par\vspace{2mm}{\small\textbf{E-mail:} #1\par}}
+\renewenvironment{abstract}{\par\vspace{4mm}\noindent\textbf{Abstract}\par\normalsize\ignorespaces}{\par\vspace{4mm}}
+\renewcommand{\keywords}[1]{\par\noindent{\small\textbf{Keywords:} #1\par}\vspace{4mm}}
+\setlength{\bibsep}{0.5pt}
+
+\begin{document}
+
+\title{Light field evolution in $\mathrm{N}_2^+$ air-laser system}
+
+\author{Xiaolong Dong$^{1,2,*}$, Zhou Liang$^{1,*}$, Zhongchen Xin$^{1}$, Zan Nie$^{3}$, Lixin He$^{3}$, Min Li$^{3}$, Chengyin Wu$^{1}$, Haitan Xu$^{7,8,\ddagger}$, Zheng Li$^{9,3,1,\S}$, Marcelo F. Ciappina$^{4,5,6,\dagger}$, and Peixiang Lu$^{3,9}$}
+\affil{$^{1}$State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+\affil{$^{2}$University of W\"urzburg, Institute of Theoretical Physics and Astrophysics, Am Hubland, 97074, W\"urzburg, Germany}
+\affil{$^{3}$Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+\affil{$^{4}$Department of Physics, Guangdong Technion - Israel Institute of Technology, 241 Daxue Road, Shantou, Guangdong, 515063, China.}
+\affil{$^{5}$Technion -- Israel Institute of Technology, Haifa, 32000, Israel}
+\affil{$^{6}$Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion - Israel Institute of Technology, 241 Daxue Road, Shantou, Guangdong, 515063, China.}
+\affil{$^{7}$School of Materials Science and Intelligent Engineering, Nanjing University, Suzhou 215163, China.}
+\affil{$^{8}$Shishan Laboratory, Nanjing University, Suzhou, Jiangsu 215163, China.}
+\affil{$^{9}$School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+\affil{$^{*}$These authors contributed equally to this work.}
+\email{$^{\ddagger}$\href{mailto:haitanxu@nju.edu.cn}{haitanxu@nju.edu.cn}}
+\email{$^{\S}$\href{mailto:zhengli@wit.edu.cn}{zhengli@wit.edu.cn}}
+\email{$^{\dagger}$\href{mailto:marcelo.ciappina@gtiit.edu.cn}{marcelo.ciappina@gtiit.edu.cn}}
+
+\begin{abstract}
+$\mathrm{N}_2^+$ air lasing is a cavity-free superfluorescent emission induced by a strong ultrafast laser pulse. \rev{We establish a two-stage open-quantum-system and phase-space Fokker--Planck framework to describe the quantum-state evolution of a weak seed field amplified in an $\mathrm{N}_2^+$ plasma filament. In the first stage, six-level optical Bloch equations incorporating strong-field tunneling ionization with ab initio vibrational branching ratios, collisional dephasing, and $X^2\Sigma_g^+$--$A^2\Pi_u$--$B^2\Sigma_u^+$ post-ionization population redistribution determine the non-equilibrium ionic populations and electronic coherences. In the second stage, tracing out the prepared molecular ensemble in the Born--Markov regime yields a completely positive, trace-preserving Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) spatial master equation and exact $s$-ordered Fokker--Planck equations for the Glauber--Sudarshan $P$, Wigner $W$, and Husimi $Q$ distributions, whose mean-field limit reproduces the semiclassical Maxwell--Bloch propagation equation identically. Applying this framework to squeezed coherent states and Schr\"odinger cat states---and benchmarking against a matched-gain ideal quantum-limited phase-insensitive amplifier, direct two-dimensional Fokker--Planck partial-differential-equation integration, and exact Fock-space GKSL evolution---we show that the partial population inversion inherent to $\mathrm{N}_2^+$ air lasing produces a microscopic excess spontaneous-emission noise factor $n_{\mathrm{sp}} = \rho_{55}/(\rho_{55}-\rho_{11}) \approx 4.78$. This excess noise tightens the quadrature-squeezing survival threshold from the Caves 3-dB limit ($G=2$) down to $G_c \approx 1.12$, increases the initial cat-state fringe-decoherence rate by $2n_{\mathrm{sp}}-1 \approx 8.6$ (suppressing Wigner negativity at $G=1.08$ by nearly a factor of $40$), elevates the coherent-input output Mandel $Q_M$ parameter by $n_{\mathrm{sp}}$ (and even more strongly for amplitude-squeezed inputs), and induces genuine broadening of the operational heterodyne phase distribution relative to an ideal quantum-limited amplifier.}
+\end{abstract}
+
+\keywords{$\mathrm{N}_2^+$ air lasing; quantum-state evolution; \rev{Fokker--Planck equation; Wigner function; open quantum systems; quantum amplifier noise}}
+
+\section{Introduction}
+
+Plasma filaments in air are formed through tunneling ionization driven by a strong ultrafast laser pulse and sustained by the dynamic balance between Kerr self-focusing and plasma defocusing~\cite{finney2018optical-filament,houard2014recent-filament,couairon2007femtosecond}. Based on this phenomenon, the $\mathrm{N}_2^+$ air laser has emerged as a cavity-free, narrow-band laser source originating from the coherent emission of singly ionized $\mathrm{N}_2$ molecules~\cite{yao2011high-air}, including regimes of lasing without population inversion~\cite{mysyrowicz2019lasing}. This makes the $\mathrm{N}_2^+$ air-laser system a useful platform for examining light--matter interaction in an open, plasma-based gain medium. Experiments have shown that the amplified emission appears with a delay of several picoseconds with respect to the seed pulse, while the emission itself can persist for tens of picoseconds. Since the macroscopic polarization is established by the seed pulse, this behavior has been experimentally identified as superfluorescence~\cite{Liu2015superradiance,Zhang19femtosecond,Zhang19subfemto}. Although the underlying mechanism of the $\mathrm{N}_2^+$ air laser remains under active investigation~\cite{yao2018anatomy,liu2017unexpected,xu2015sub,li2020ramsey,PhysRevLett.116.143007}, the amplification of a weak seed pulse around 391~nm on the $B^2\Sigma_u^+(v=0)\rightarrow X^2\Sigma_g^+(v=0)$ transition is well established. In addition, structured properties of the $\mathrm{N}_2^+$ air laser, including its orbital angular momentum and vectorial structure, have also been investigated~\cite{Mei2023OAM,gao_structured_2023}.
+
+However, theoretical studies of the air laser have so far been largely restricted to semiclassical Maxwell--Bloch approaches~\cite{li2020ramsey,Chen2019lasing,Yuan2013airlaser,PhysRevA.20.2047}. Such methods are adequate for describing classical or near-classical seed fields, but they cannot directly track the full quantum state of the amplified optical mode, including quadrature squeezing, Wigner-function negativity, state purity, and quantum-noise-limited photon-number and phase statistics. Representative non-classical states therefore provide stringent benchmark inputs for formulating and testing a quantum-optical description of air-laser amplification. A direct microscopic many-body treatment of the light--matter system, on the other hand, is numerically intractable due to the macroscopic ion number and the non-equilibrium mixed-state nature of the laser-generated plasma filament~\cite{harilal2015plasma}.
+
+\begin{revision}
+In this work, we develop a rigorous, completely positive and trace-preserving (CPTP) two-stage theoretical framework that bridges the microscopic strong-field $\mathrm{N}_2^+$ air-laser dynamics and the phase-space Fokker--Planck description of quantum optical amplification~\cite{carmichael1999statistical,carmichael2007statistical,serafini2017quantum,Scully1997,agarwal2013quantum,breuer2002theory}. In Stage~1, we solve the full six-level optical Bloch equations of neutral $\mathrm{N}_2$ and five $\mathrm{N}_2^+$ vibronic states driven by the strong 800-nm pump pulse, explicitly incorporating Ammosov--Delone--Kra\u{\i}nov (ADK) tunneling ionization with ab initio discrete-variable-representation (DVR) Franck--Condon branching ratios, collisional dephasing, and the post-ionization population redistribution mechanism (PPRM) mediated by $X^2\Sigma_g^+$--$A^2\Pi_u$--$B^2\Sigma_u^+$ coupling~\cite{li2020ramsey,PhysRevLett.116.143007}. In Stage~2, we derive the reduced spatial Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation for the quantized 391-nm optical mode by tracing out the prepared molecular ensemble to second order in the dipole coupling, and map it exactly onto the Cahill--Glauber $s$-ordered Fokker--Planck equations~\cite{cahill1969density,carmichael1999statistical} for the Glauber--Sudarshan $P$, Wigner $W$, and Husimi $Q$ quasiprobability distributions.
+
+This formulation resolves two central theoretical questions simultaneously. First, it enforces canonical commutation relations, Caves' fundamental quantum amplifier noise bound~\cite{caves1982quantum,clerk2010introduction}, exact trace normalization, and an exact purity-loss theorem, while remaining analytically and numerically tractable without introducing uncontrolled phase-space marginalizations. Second, it establishes a direct, quantitative link between the microscopic $\mathrm{N}_2^+$ air-laser physics (tunneling ionization, $A^2\Pi_u$ reservoir coupling, and electronic coherence $\rho_{51}$) and observable quantum-state degradation. Specifically, the partial population inversion established by PPRM yields a pump-tunable excess spontaneous-emission noise factor $n_{\mathrm{sp}} = \rho_{55}/(\rho_{55}-\rho_{11}) > 1$. By evaluating exact photon-number distributions, Mandel $Q_M$ parameters, quadrature squeezing, state purity, Wigner-function interference fringes~\cite{kenfack2004negativity}, Pegg--Barnett~\cite{pegg1989phase} and heterodyne Husimi-$Q$ phase distributions, and Holevo phase uncertainties~\cite{holevo1984covariant} for squeezed coherent and Schr\"odinger cat inputs---and benchmarking all results against a matched-gain ideal quantum-limited phase-insensitive amplifier ($n_{\mathrm{sp}}=1$)~\cite{caves1982quantum,hong1985conditions} as well as Carmichael's gain-saturated laser Fokker--Planck equation~\cite{carmichael1999statistical}---we isolate the distinct quantum-optical signatures of the $\mathrm{N}_2^+$ air-laser gain medium from generic linear-amplifier behavior.
+\end{revision}
+
+\section{Theory}
+
+\subsection{\revsec{Microscopic six-level $\mathrm{N}_2/\mathrm{N}_2^+$ air-laser medium}}
+
+A schematic illustration of the $\mathrm{N}_2^+$ air-laser system is shown in \autoref{fig:1}. The air-laser emission process proceeds in three stages. First, neutral $\mathrm{N}_2$ molecules \rev{in state $|0\rangle$} are tunnel-ionized by a strong 800-nm pump pulse, producing $\mathrm{N}_2^+$ ions distributed across \rev{the electronic ground state $X^2\Sigma_g^+(v=0)$ ($|1\rangle$), three vibrational states $v=0,1,2$ of $A^2\Pi_u$ ($|2\rangle,|3\rangle,|4\rangle$), and the excited state $B^2\Sigma_u^+(v=0)$ ($|5\rangle$)}. Next, the same 800-nm pump pulse coherently drives the $X^2\Sigma_g^+ \leftrightarrow A^2\Pi_u$ transitions (dipole moment $P_A$, bare transition frequencies $\omega_2$, $\omega_2+v_1$, $\omega_2+v_2$) as well as \rev{off-resonant pump coupling} on $X^2\Sigma_g^+ \leftrightarrow B^2\Sigma_u^+$ (dipole moment $P_B$, transition frequency $\omega_3$). Finally, a weak 400-nm seed pulse \rev{whose spectrum covers the 391-nm $B^2\Sigma_u^+(v=0)\rightarrow X^2\Sigma_g^+(v=0)$ resonance} is amplified as it propagates through the ionized gaseous medium. According to experimental results~\cite{xu2018free}, the supercontinuum background around 391~nm is negligible under the present pump conditions, allowing the narrowband amplified mode at 391~nm to be treated as a single quantized optical mode.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.90\linewidth,trim=36bp 365bp 72bp 380bp,clip]{Fig1.png}
+    \caption{Illustration of the $\mathrm{N}_2^+$ air-laser system. (a) Schematic of the $\mathrm{N}_2^+$ air-laser configuration. A strong $800\,\mathrm{nm}$ pump pulse first ionizes the $\mathrm{N}_2$ molecules, generating a plasma filament, \rev{and coherently redistributes population among the ionic states}. A delayed weak $400\,\mathrm{nm}$ seed pulse is subsequently injected into the filament and amplified \rev{around $391\,\mathrm{nm}$} through its interaction with the $\mathrm{N}_2^+$ gain medium. (b) Corresponding \rev{six-level} energy diagram. Orange dashed arrows denote strong-field tunneling ionization \rev{from neutral $\mathrm{N}_2$ ($|0\rangle$)}; red solid arrows indicate $X^2\Sigma_g^+\leftrightarrow A^2\Pi_u$ transitions driven by the $800\,\mathrm{nm}$ pump with Rabi frequency $\Omega_p$; red dashed arrows indicate \rev{off-resonant pump coupling $\Omega_f$ on $X^2\Sigma_g^+\leftrightarrow B^2\Sigma_u^+$}; and the violet arrow denotes the \rev{$391\,\mathrm{nm}$ seed interaction} with Rabi frequency $\Omega_s$.}
+    \label{fig:1}
+\end{figure}
+
+Following Ref.~\cite{li2020ramsey}, the molecular Hamiltonian and semiclassical Maxwell--Bloch equations for the $\mathrm{N}_2/\mathrm{N}_2^+$ medium and classical field envelopes read
+\begin{align}
+\label{eq:MBE1}
+ \hat{H}_0 &= \hbar \omega_2|2\rangle\langle 2|+\hbar\left(\omega_2+v_1\right)|3\rangle\langle 3|+\hbar\left(\omega_2+v_2\right)|4\rangle\langle 4|+\hbar \omega_3|5\rangle\langle 5| \,,\\
+\label{eq:MBE_HI}
+ \hat{H}_I &= -\frac{\hbar}{2} \Omega_p e^{-i\left(\omega_p t-k_p z\right)}(|2\rangle\langle 1|+|3\rangle\langle 1|+|4\rangle\langle 1|)\nonumber\\
+ &\quad -\frac{\hbar}{2}\left(\Omega_f e^{-i\left(\omega_p t-k_p z\right)}+\Omega_s e^{-i\left(\omega_s t-k_s z\right)}\right)|5\rangle\langle 1|+\mathrm{H.c.},
+\end{align}
+\begin{equation}
+    \partial_t \hat{\rho}=\frac{1}{i \hbar}[\hat{H}_0+\hat{H}_I, \hat{\rho}]+\hat{T}+\mathcal{L} \hat{\rho}\,,
+    \label{density_matrix}
+\end{equation}
+\begin{equation}
+\label{eq:MBE_Ep}
+\frac{1}{c} \partial_t E_p+\partial_z E_p=i \frac{2 \pi n}{\epsilon_0}\left(\frac{P_A}{\lambda_{21}} \rho_{21}+\frac{P_A}{\lambda_{31}} \rho_{31}+\frac{P_A}{\lambda_{41}} \rho_{41}+\frac{P_B}{\lambda_{51}} \rho_{51}^{(p)}\right)\,,
+\end{equation}
+\begin{equation}
+\label{eq:MBE2}
+    \frac{1}{c} \partial_t E_s+\partial_z E_s=i \frac{2 \pi n}{\epsilon_0} \frac{P_B}{\lambda_{51}} \rho_{51}^{(s)} \,,
+\end{equation}
+where $\rho_{j1}$ ($j=2,3,4$) and $\rho_{51}^{(p,s)}$ denote the pump- and seed-driven slowly varying off-diagonal density-matrix elements, $\Omega_p = P_A E_p / \hbar$, \rev{$\Omega_f = P_B E_p / \hbar$}, and $\Omega_s = P_B E_s / \hbar$ are the corresponding Rabi frequencies, and the ADK tunneling ionization operator is
+\begin{equation}
+\label{eq:tunnel}
+    \hat{T} = W_0 \rho_{00} (t) \exp\!\left[-\frac{2(2I_p)^{3/2}}{3|E_p(t)|}\frac{\sqrt{m_e}}{e\hbar}\right]\sum_{i=0}^{5}F_{ii}|i\rangle\langle i|\,.
+\end{equation}
+\begin{revision}
+Here $F_{00}=-1$ governs depletion of the neutral $\mathrm{N}_2$ ground state ($|0\rangle$), while the vibronic ionization branching ratios $F_{ii}$ ($i=1,\dots,5$) combine the electronic ionization weights with the vibrational Franck--Condon overlap factors $|\langle\phi_{vi}|\psi_0\rangle|^2$ computed on ab initio $\mathrm{N}_2/\mathrm{N}_2^+$ potential curves via the grid-based discrete variable representation (DVR)~\cite{li2020ramsey,PhysRevLett.116.143007}. Since $\sum_{i=1}^{5} F_{ii} < 1$, the remaining fraction $F_{\mathrm{other}} = 1 - \sum_{i=1}^{5} F_{ii}$ populates higher vibrational spectator states outside the five-level ionic subspace, ensuring strict total probability conservation $\rho_{00}(t) + \rho_{\mathrm{other}}(t) + \sum_{i=1}^5 \rho_{ii}(t) = 1$. Following Ref.~\cite{li2020ramsey}, the molecules are oriented at the preferential alignment angle $\theta = \pi/4$ relative to the common linear polarization of the pump and seed pulses, giving equal geometric projections $\cos\theta=\sin\theta=1/\sqrt{2}$ onto the parallel $X^2\Sigma_g^+$--$B^2\Sigma_u^+$ and perpendicular $X^2\Sigma_g^+$--$A^2\Pi_u$ dipole transitions (with projected dipoles $P_{A,\mathrm{eff}}=P_A\sin\theta$, $P_{B,\mathrm{eff}}=P_B\cos\theta$) and an effective Gaussian pump envelope $E_p(t) = E_{p1}\exp\!\left[-(t-\tau_p)^2/(2\tau^2)\right]$ with $E_{p1}=\cos\theta\sqrt{2A_p/(c\epsilon_0)}$.
+
+We retain the full relaxation superoperator $\mathcal{L}\hat{\rho}$ acting on the molecular density matrix~\cite{li2020ramsey}, which includes radiative decay rates $\Gamma_a$ ($A^2\Pi_u$) and $\Gamma_b$ ($B^2\Sigma_u^+$) as well as the collisional dephasing rate $\Gamma$ damping all off-diagonal coherences; all external input parameter values are compiled in Appendix~B (\autoref{tab:simulation_parameters_long}). Because $F_{11} > F_{55}$, pure tunneling ionization alone produces no population inversion between $|5\rangle$ and $|1\rangle$. Instead, coherent pump-driven transfer from $X^2\Sigma_g^+$ ($|1\rangle$) into the $A^2\Pi_u$ vibrational manifold ($|2\rangle,|3\rangle,|4\rangle$)---the post-ionization population redistribution mechanism (PPRM)~\cite{li2020ramsey}---depletes $\rho_{11}$ below $\rho_{55}$ before the delayed seed arrives at $t=\tau_s$. Stage~1 therefore supplies the exact non-equilibrium mixed ionic state $(\rho_{11}, \rho_{55}, \rho_{51}^{(p)})$ at the seed arrival window, fixing both the inversion $w = \rho_{55}-\rho_{11}$ and the microscopic spontaneous-emission excess noise factor (population-inversion factor)
+\begin{equation}
+\label{eq:nsp}
+    n_{\mathrm{sp}} = \frac{\rho_{55}}{\rho_{55}-\rho_{11}} \ge 1\,,
+\end{equation}
+which directly governs quantum noise amplification in Stage~2: $n_{\mathrm{sp}}=1$ corresponds to ideal complete inversion ($\rho_{11}=0$), whereas $n_{\mathrm{sp}}>1$ quantifies the extra spontaneous emission required to sustain a given net gain when lower-level absorption ($\rho_{11}>0$) is present.
+\end{revision}
+
+\begin{revision}
+\subsection{\revsec{Reduced optical GKSL master equation, CPTP conditions, and purity loss}}
+
+To describe the evolution of an arbitrary quantum state $\hat{\rho}_F$ of the narrowband amplified 391-nm optical mode (annihilation operator $\hat{a}$, $[\hat{a},\hat{a}^\dagger]=1$, quantized field $\hat{E} = \mathcal{E}_0(\hat{a}e^{-i(\omega t - kz)} + \mathrm{H.c.})$ with single-photon vacuum amplitude $\mathcal{E}_0 = \sqrt{\hbar\omega_s/(2\epsilon_0 V)}$, so that the slowly varying classical envelope $E_s$ in Eq.~\eqref{eq:MBE2} satisfies $E_s = 2\mathcal{E}_0\langle\hat{a}\rangle$ and $\frac{1}{2}\epsilon_0|E_s|^2 V = \hbar\omega_s|\langle\hat{a}\rangle|^2$), we start from the joint light--matter interaction between the quantized field mode and the $\mathrm{N}_2^+$ molecular ensemble prepared by Stage~1. In the rotating frame of the optical mode at detuning $\Delta = \omega - \omega_{51}$ from the $B^2\Sigma_u^+(v=0)\leftrightarrow X^2\Sigma_g^+(v=0)$ resonance, the dipole interaction with the $j$th ion in the rotating-wave approximation (neglecting rapidly oscillating counter-rotating terms at $\omega+\omega_{51}$) reads
+\begin{equation}
+\label{eq:H_quant}
+    \hat{H}_{\mathrm{tot}}^{(j)} = -\hbar\Delta |5\rangle_j\langle 5| + \hbar g\left(\hat{a}^\dagger\hat{\sigma}_{15}^{(j)} + \hat{a}\hat{\sigma}_{51}^{(j)}\right),
+\end{equation}
+where $\hat{\sigma}_{15}^{(j)}=|1\rangle_j\langle 5|$, $\hat{\sigma}_{51}^{(j)}=|5\rangle_j\langle 1|$, and $g = -P_{B,\mathrm{eff}}\mathcal{E}_0/\hbar$ with $P_{B,\mathrm{eff}} = P_B\cos\theta$.
+
+As derived explicitly in Appendix~A, we obtain the reduced optical evolution in the Born--Markov, weak-seed linear amplification regime: weak single-ion coupling ($g \ll \gamma_\perp$) and small seed pulse area ($\theta_{\mathrm{in}} = \sqrt{2\pi}\tau P_{B,\mathrm{eff}}E_{s,\mathrm{peak}}/\hbar \approx 0.09\,\mathrm{rad}$, depleting $<2\%$ of the inversion) justify factorizing $\hat{\rho}_{\mathrm{tot}} \approx \hat{\rho}_F\otimes\hat{\rho}_{\mathrm{ion}}$ to second order without population depletion or inter-ion dipole--dipole correlations (Born approximation), while tracking the narrowband 391-nm superfluorescent spectral mode---whose temporal envelope evolves over tens of picoseconds~\cite{li2020ramsey}, comparable to or slower than the molecular coherence lifetime $\gamma_\perp^{-1} \approx 24\,\mathrm{ps}$---justifies adiabatic elimination of the fast dipole correlations (Markov approximation). Tracing out the prepared molecular ensemble then yields a spatial Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation along the propagation coordinate $z\in[0,L]$~\cite{Scully1997,carmichael1999statistical,breuer2002theory}:
+\begin{equation}
+\label{eq:GKSL}
+    \frac{\partial \hat{\rho}_F}{\partial z} = i\beta_{\mathrm{disp}}(z)[\hat{a}^\dagger\hat{a},\hat{\rho}_F] + [\xi(z)\hat{a}^\dagger - \xi^*(z)\hat{a},\hat{\rho}_F] + \alpha_A(z)\mathcal{D}[\hat{a}^\dagger]\hat{\rho}_F + \alpha_B(z)\mathcal{D}[\hat{a}]\hat{\rho}_F\,,
+\end{equation}
+where the Lindblad dissipator $\mathcal{D}[\hat{O}]\hat{\rho}_F = \hat{O}\hat{\rho}_F\hat{O}^\dagger - \frac{1}{2}\{\hat{O}^\dagger\hat{O},\hat{\rho}_F\}$ generates incoherent stimulated and spontaneous photon emission for $\hat{O}=\hat{a}^\dagger$ (driven by upper-state population $\rho_{55}$) and incoherent photon absorption for $\hat{O}=\hat{a}$ (driven by lower-state population $\rho_{11}$), while the two commutators generate unitary dispersive phase rotation ($\beta_{\mathrm{disp}}$) and coherent phase-space displacement ($\xi$). The microscopic spatial coefficients are determined directly by Stage~1:
+\begin{align}
+\label{eq:alphaAB}
+    \alpha_A(z) &= \sigma_{\mathrm{eff}}(\Delta)\,n\,\rho_{55}(z)\,, \qquad
+    \alpha_B(z) = \sigma_{\mathrm{eff}}(\Delta)\,n\,\rho_{11}(z)\,, \\
+\label{eq:beta_xi}
+    \beta_{\mathrm{disp}}(z) &= \frac{\Delta}{2\gamma_\perp}\left[\alpha_A(z)-\alpha_B(z)\right], \qquad
+    \xi(z) = \frac{i}{2\mathcal{E}_0}\frac{2\pi n P_{B,\mathrm{eff}}}{\epsilon_0\lambda_{51}}\rho_{51}^{(p)}(z)\,,
+\end{align}
+with the effective stimulated emission/absorption cross section
+\begin{equation}
+\label{eq:sigma_eff}
+    \sigma_{\mathrm{eff}}(\Delta) = \frac{2\pi P_{B,\mathrm{eff}}^2}{\hbar\epsilon_0\lambda_{51}}\,\frac{\gamma_\perp}{\gamma_\perp^2 + \Delta^2}\,,
+\end{equation}
+and transverse coherence decay rate (homogeneous half-linewidth) $\gamma_\perp = \Gamma + \Gamma_b/2$.
+
+Three foundational properties follow immediately from Eq.~\eqref{eq:GKSL}:
+\begin{enumerate}
+    \item \textbf{Exact semiclassical Maxwell--Bloch consistency and dual role of $\rho_{51}$.} Taking the expectation value of $\hat{a}$ under Eq.~\eqref{eq:GKSL} gives
+    \begin{equation}
+    \label{eq:mean_field}
+        \frac{d\langle\hat{a}\rangle}{dz} = \left[\frac{\alpha_A(z)-\alpha_B(z)}{2} + i\beta_{\mathrm{disp}}(z)\right]\langle\hat{a}\rangle + \xi(z)\,,
+    \end{equation}
+    which reproduces the semiclassical seed wave equation~\eqref{eq:MBE2} (projected onto the $\theta=\pi/4$ dipole $P_{B,\mathrm{eff}}$) identically upon identifying $E_s = 2\mathcal{E}_0\langle\hat{a}\rangle$. This clarifies the distinct physical roles of the electronic coherence $\rho_{51}$: any pump-prepared pre-existing coherence $\rho_{51}^{(p)}$ enters at first order as a coherent phase-space displacement source $\xi(z)$ (capable of driving coherent emission even without population inversion), whereas the seed-induced linear polarization $\rho_{51}^{(s)} \propto (\rho_{55}-\rho_{11})\langle\hat{a}\rangle$ enters at second order to generate stimulated net gain $g_0(z)=\alpha_A(z)-\alpha_B(z)$, dispersive phase rotation $\beta_{\mathrm{disp}}(z)$, and spontaneous-emission diffusion.
+    \item \textbf{Guaranteed complete positivity, trace preservation, and commutation invariance.} Because the ionic populations satisfy $\rho_{55}(z)\ge 0$ and $\rho_{11}(z)\ge 0$, we strictly have $\alpha_A(z)\ge 0$ and $\alpha_B(z)\ge 0$ everywhere. Equation~\eqref{eq:GKSL} is therefore in strict GKSL form, mathematically guaranteeing a CPTP dynamical map $\hat{\rho}_F(0)\mapsto \hat{\rho}_F(z)$---meaning that every physical density operator ($\hat{\rho}_F\ge 0$, $\mathrm{Tr}\,\hat{\rho}_F=1$), even when entangled with an external ancilla, evolves into a valid physical state---and preserving $[\hat{a}(z),\hat{a}^\dagger(z)]=1$ for all $z\ge 0$. By contrast, deterministic noiseless coherent-state amplification $|\alpha\rangle\mapsto |\sqrt{G}\alpha\rangle$ ($G>1$) violates both canonical commutation relations and complete positivity~\cite{caves1982quantum}.
+    \item \textbf{Exact purity-loss theorem.} Differentiating the optical state purity $\mathcal{P}(z) = \mathrm{Tr}[\hat{\rho}_F^2(z)]$ ($0 < \mathcal{P} \le 1$, with $\mathcal{P}=1$ for a pure state and $\mathcal{P}<1$ for a statistical mixture) using Eq.~\eqref{eq:GKSL} yields (Appendix~A)
+    \begin{equation}
+    \label{eq:purity_theorem}
+        \frac{d\mathcal{P}}{dz} = -(\alpha_A+\alpha_B)\,\mathrm{Tr}\!\left([\hat{\rho}_F,\hat{a}][\hat{a}^\dagger,\hat{\rho}_F]\right) - (\alpha_A-\alpha_B)\,\mathcal{P}\,.
+    \end{equation}
+    For an initial coherent state $|\alpha_0\rangle$ ($\mathcal{P}=1$, $\mathrm{Tr}|[\hat{\rho}_F,\hat{a}]|^2=1$), Eq.~\eqref{eq:purity_theorem} evaluates exactly to $\left.d\mathcal{P}/dz\right|_{z=0} = -2\alpha_A(0)$. This establishes the exact physical conditions for purity loss: (i) in pure absorption ($\alpha_A=0,\alpha_B>0$), a coherent state remains strictly pure ($d\mathcal{P}/dz=0$), whereas non-classical states ($\mathrm{Tr}|[\hat{\rho}_F,\hat{a}]|^2>1$) lose purity; (ii) in an ideal completely inverted medium ($\alpha_A>0,\alpha_B=0$), even a pure excited-state medium drives genuine purity loss at rate $-2\alpha_A$ due to light--matter entanglement accompanying spontaneous emission; and (iii) in the partially inverted mixed-state $\mathrm{N}_2^+$ medium ($\alpha_A>\alpha_B>0$), at fixed net gain $g_0=\alpha_A-\alpha_B$, the presence of ground-state population $\rho_{11}>0$ increases $\alpha_A = n_{\mathrm{sp}}g_0$ by $n_{\mathrm{sp}}>1$, accelerating purity loss proportionally.
+\end{enumerate}
+
+\subsection{\revsec{Exact $s$-ordered Fokker--Planck equations and comparison with Carmichael's laser equation}}
+
+Using the Cahill--Glauber $s$-ordered characteristic function $\chi(\lambda,\lambda^*;s) = \mathrm{Tr}\!\left[\hat{\rho}_F e^{\lambda\hat{a}^\dagger - \lambda^*\hat{a}}\right]e^{\frac{s}{2}|\lambda|^2}$ and its Fourier transform $W(\alpha,\alpha^*;s) = \pi^{-2}\int d^2\lambda\,e^{\alpha\lambda^*-\alpha^*\lambda}\chi(\lambda,\lambda^*;s)$~\cite{cahill1969density,carmichael1999statistical}---where the continuous ordering parameter $s\in[-1,+1]$ interpolates between normally ordered ($s=+1$, Glauber--Sudarshan $P$), symmetrically (Weyl) ordered ($s=0$, Wigner $W$), and antinormally ordered ($s=-1$, Husimi $Q = \pi^{-1}\langle\alpha|\hat{\rho}_F|\alpha\rangle \ge 0$) expectations---the GKSL master equation~\eqref{eq:GKSL} transforms \emph{without further approximation} into the $s$-ordered Fokker--Planck partial differential equation (PDE):
+\begin{align}
+\label{eq:FP_complex}
+    \frac{\partial W(\alpha,\alpha^*;s)}{\partial z} &= -\frac{\partial}{\partial\alpha}\!\left\{\left[\left(\frac{g_0(z)}{2}+i\beta_{\mathrm{disp}}(z)\right)\alpha + \xi(z)\right]W(\alpha,\alpha^*;s)\right\} \nonumber\\
+    &\quad -\frac{\partial}{\partial\alpha^*}\!\left\{\left[\left(\frac{g_0(z)}{2}-i\beta_{\mathrm{disp}}(z)\right)\alpha^* + \xi^*(z)\right]W(\alpha,\alpha^*;s)\right\}
+    + D_s(z)\frac{\partial^2 W(\alpha,\alpha^*;s)}{\partial\alpha\,\partial\alpha^*}\,,
+\end{align}
+where the first-order drift terms describe deterministic amplification at net linear gain coefficient $g_0(z) = \alpha_A(z)-\alpha_B(z)$, dispersive rotation $\beta_{\mathrm{disp}}(z)$, and coherent displacement $\xi(z)$, while the second-order diffusion term describes quantum-noise broadening at the $s$-ordered phase-space diffusion rate
+\begin{equation}
+\label{eq:Ds}
+    D_s(z) = \frac{1+s}{2}\alpha_A(z) + \frac{1-s}{2}\alpha_B(z) = \begin{cases}
+        \alpha_A(z)\,, & s=+1 \ \text{(Glauber--Sudarshan } P\text{)}\,,\\
+        \frac{1}{2}[\alpha_A(z)+\alpha_B(z)]\,, & s=0 \ \text{(Wigner } W\text{)}\,,\\
+        \alpha_B(z)\,, & s=-1 \ \text{(Husimi } Q\text{)}\,.
+    \end{cases}
+\end{equation}
+Introducing the Hermitian optical-field quadrature operators $\hat{X} = (\hat{a}+\hat{a}^\dagger)/2$ and $\hat{P} = (\hat{a}-\hat{a}^\dagger)/(2i)$ (satisfying $[\hat{X},\hat{P}]=i/2$, $\Delta\hat{X}\,\Delta\hat{P} \ge 1/4$, and vacuum standard quantum limit $\langle\Delta\hat{X}^2\rangle_{\mathrm{SQL}} = \langle\Delta\hat{P}^2\rangle_{\mathrm{SQL}} = 1/4$) and their corresponding real phase-space coordinates $(x,p)=(\mathrm{Re}\,\alpha,\mathrm{Im}\,\alpha)$, using $\partial_\alpha\partial_{\alpha^*}=\frac{1}{4}(\partial_x^2+\partial_p^2)$ casts Eq.~\eqref{eq:FP_complex} into
+\begin{align}
+\label{eq:FP_real}
+    \frac{\partial W(x,p;s)}{\partial z} &= -\partial_x\!\left[\left(\frac{g_0}{2}x - \beta_{\mathrm{disp}} p + \mathrm{Re}\,\xi\right)W\right] - \partial_p\!\left[\left(\frac{g_0}{2}p + \beta_{\mathrm{disp}} x + \mathrm{Im}\,\xi\right)W\right] \nonumber\\
+    &\quad + \frac{D_s(z)}{4}\left(\partial_x^2 + \partial_p^2\right)W\,.
+\end{align}
+
+Equation~\eqref{eq:FP_complex} admits an exact closed-form propagator for arbitrary $z$-dependent medium profiles (Appendix~A). Defining the intensity gain, dispersive phase rotation, complex amplitude gain, coherent displacement, and accumulated added noise photons
+\begin{align}
+\label{eq:channel_params}
+    G(z) &= \exp\!\left(\int_0^z g_0(z')\,dz'\right), \qquad \phi_{\mathrm{rot}}(z) = \int_0^z \beta_{\mathrm{disp}}(z')\,dz', \qquad \kappa(z) = \sqrt{G(z)}\,e^{i\phi_{\mathrm{rot}}(z)}\,,\\
+    \alpha_{\mathrm{coh}}(z) &= \kappa(z)\int_0^z \frac{\xi(z')}{\kappa(z')}\,dz', \qquad N_{\mathrm{add}}(z) = G(z)\int_0^z \frac{\alpha_A(z')}{G(z')}\,dz'\,,
+\end{align}
+the accumulated $s$-ordered diffusion variance $\Sigma_s(z) = G(z)\int_0^z [D_s(z')/G(z')]\,dz'$ obeys the exact identities
+\begin{align}
+\label{eq:Sigma_identities}
+    \Sigma_{+1}(z) &= N_{\mathrm{add}}(z)\,, \qquad
+    \Sigma_0(z) = N_{\mathrm{add}}(z) - \frac{G(z)-1}{2}\,, \nonumber\\
+    \Sigma_{-1}(z) &= N_{\mathrm{add}}(z) - [G(z)-1] = G(z)\int_0^z \frac{\alpha_B(z')}{G(z')}\,dz' \ge 0\,.
+\end{align}
+The last inequality proves Caves' fundamental linear-amplifier noise bound $N_{\mathrm{add}}(z) \ge \max\!\left[0, G(z)-1\right]$ for arbitrary spatially inhomogeneous $\mathrm{N}_2^+$ plasma filaments: any phase-insensitive linear amplifier (amplifying both quadratures equally with gain $G>1$) must inject at least $G-1$ output noise photons to preserve $[\hat{a},\hat{a}^\dagger]=1$. Equality is attained if and only if $\alpha_B(z')\equiv 0$ (complete inversion, $\rho_{11}\equiv 0$), defining an \emph{ideal quantum-limited phase-insensitive amplifier (PIA)} ($n_{\mathrm{sp}}=1$). For a spatially uniform gain segment, $N_{\mathrm{add}} = n_{\mathrm{sp}}(G-1)$. In characteristic-function space, any initial quantum state evolves strictly as
+\begin{equation}
+\label{eq:chi_prop}
+    \chi_{\mathrm{out}}(\lambda;s) = \exp\!\left(\lambda\alpha_{\mathrm{coh}}^* - \lambda^*\alpha_{\mathrm{coh}} - \Sigma_s|\lambda|^2\right)\chi_{\mathrm{in}}(\kappa^*\lambda;s)\,,
+\end{equation}
+which in phase space corresponds to exact Gaussian convolution whenever $\Sigma_s > 0$:
+\begin{equation}
+\label{eq:W_conv}
+    W_{\mathrm{out}}(\alpha;s) = \frac{1}{\pi\Sigma_s}\int d^2\alpha'\,\exp\!\left(-\frac{|\alpha - \kappa\alpha' - \alpha_{\mathrm{coh}}|^2}{\Sigma_s}\right)W_{\mathrm{in}}(\alpha';s)\,.
+\end{equation}
+Working directly with the smooth, everywhere well-defined Wigner ($s=0$, whose negative regions directly witness non-classical interference) and Husimi $Q$ ($s=-1$, strictly positive and equal to the probability density of simultaneous heterodyne quadrature detection) Fokker--Planck equations avoids the singularities of the Glauber--Sudarshan $P$ function for non-classical inputs while preserving exact trace normalization $\int d^2\alpha\,W(\alpha;s)=1$, all quantum coherences, and all normally ordered moments. Note also that if one instead employs the generalized positive-$P$ representation~\cite{drummond1980generalised,carmichael2007statistical}, $\hat{\rho}_F = \int d^2\alpha\,d^2\beta\,\frac{|\alpha\rangle\langle\beta|}{\langle\beta|\alpha\rangle}P(\alpha,\beta^*)$, which doubles the phase space to two independent complex variables $(\alpha,\beta^*)$ to guarantee a non-negative distribution $P(\alpha,\beta^*)\ge 0$, the full four-dimensional space must be retained via the exact It\^o stochastic differential equations $d\alpha = [(\frac{g_0}{2}+i\beta_{\mathrm{disp}})\alpha + \xi]dz + \sqrt{\alpha_A}\,d\zeta$ and $d\beta^* = [(\frac{g_0}{2}-i\beta_{\mathrm{disp}})\beta^* + \xi^*]dz + \sqrt{\alpha_A}\,d\zeta^*$ driven by complex white noise $d\zeta$ ($\langle d\zeta\,d\zeta^*\rangle=dz$), evaluating $\langle\hat{a}^{\dagger m}\hat{a}^n\rangle = \mathbb{E}[(\beta^*)^m\alpha^n]$. Marginalizing $P(\alpha,\beta^*)$ over $\beta$ into a diagonal coherent-state mixture destroys squeezing and cat-state interference and introduces spurious thermal noise even for a coherent input, and is therefore completely avoided here.
+
+Finally, it is instructive to compare Eq.~\eqref{eq:FP_complex} directly with the general laser Fokker--Planck equation derived in Ch.~7 of Carmichael~\cite{carmichael1999statistical}. In a conventional single-mode cavity laser, time evolution is governed by a cavity loss rate $2\kappa_{\mathrm{cav}}$, steady-state pumping, and an intensity-dependent gain saturation factor $(1+|\alpha|^2/n_s)^{-1}$ set by the saturation photon number $n_s$ (the intracavity photon number at which stimulated emission halves the linear gain). By contrast, $\mathrm{N}_2^+$ air lasing is a cavity-free traveling-wave amplifier: the evolution variable is the propagation distance $z$ (with no cavity mirror loss), and the gain/absorption coefficients $\alpha_A(z),\alpha_B(z)$ are set transiently by ultrafast tunneling ionization and $X$--$A$--$B$ PPRM rather than steady-state incoherent pumping. When the injected seed intensity increases toward saturation, a phenomenological (truncated second-order) gain-saturated Fokker--Planck extension in the spirit of Carmichael Ch.~7 replaces
+\begin{equation}
+\label{eq:FP_sat}
+    \alpha_{A,B}^{\mathrm{sat}}(z,|\alpha|^2) = \frac{\alpha_{A,B}(z)}{1 + |\alpha|^2/n_s}\,, \qquad
+    \beta_{\mathrm{disp}}^{\mathrm{sat}}(z,|\alpha|^2) = \frac{\beta_{\mathrm{disp}}(z)}{1 + |\alpha|^2/n_s}\,,
+\end{equation}
+with the resulting intensity-dependent diffusion rate $D_s^{\mathrm{sat}}(z,|\alpha|^2)$ placed inside the second derivatives $\frac{1}{4}(\partial_x^2+\partial_p^2)[D_s^{\mathrm{sat}} W]$ in Eq.~\eqref{eq:FP_real} so that normalization $\int W\,dx\,dp = 1$ is strictly conserved while higher-order system-size derivatives are truncated. Its weak-seed limit $|\alpha|^2\ll n_s$ recovers our exact linear Fokker--Planck equation~\eqref{eq:FP_real}. In Sec.~3.4, we solve both the linear and saturated 2D Fokker--Planck PDEs numerically via a fourth-order Runge--Kutta pseudospectral scheme and compare them directly.
+\end{revision}
+
+\section{Results and Discussions}
+
+\begin{revision}
+\subsection{\revsec{Microscopic $\mathrm{N}_2^+$ medium preparation and PPRM control of $n_{\mathrm{sp}}$}}
+
+We first solve the Stage~1 six-level optical Bloch equations~\eqref{eq:MBE1}--\eqref{eq:tunnel} using the parameters of Ref.~\cite{li2020ramsey} summarized in Appendix~B (\autoref{tab:simulation_parameters_long}). Figure~\ref{fig:2}(a) shows the temporal evolution of all five $\mathrm{N}_2^+$ ionic populations driven by the 800-nm pump pulse centered at $t=\tau_p$. Numerical integration conserves total probability $\rho_{00}+\rho_{\mathrm{other}}+\sum_{i=1}^5\rho_{ii}=1$ to within $4.4\times 10^{-16}$, preserves density-matrix Hermiticity and positivity, and produces a total ionization fraction $1-\rho_{00}=10.02\%$ (with $9.06\%$ residing in the five-level ionic subspace). At the nominal seed arrival time $t=\tau_s$, coherent $X^2\Sigma_g^+$--$A^2\Pi_u$ population transfer redistributes population heavily into the $A^2\Pi_u$ vibrational manifold ($\rho_{44}=0.0223$, $\rho_{22}=0.0165$, $\rho_{33}=0.0149$), depleting the ground ionic state to $\rho_{11}=0.01627$ below the upper lasing state $\rho_{55}=0.02058$. This establishes a net population inversion $w = \rho_{55}-\rho_{11} = +0.00431$ and an excess spontaneous-emission noise factor $n_{\mathrm{sp}} = \rho_{55}/(\rho_{55}-\rho_{11}) = 4.776$. Substituting these prepared populations together with the microscopic parameters of \autoref{tab:simulation_parameters_long} into Eqs.~\eqref{eq:alphaAB}--\eqref{eq:sigma_eff} directly yields $\alpha_A = 1.14\times 10^6\,\mathrm{m}^{-1}$, $\alpha_B = 8.99\times 10^5\,\mathrm{m}^{-1}$, and net gain coefficient $g_0 = 2.38\times 10^5\,\mathrm{m}^{-1}$. Over the nominal medium length $L$ (\autoref{tab:simulation_parameters_long}), this predicts a single-pass intensity gain of $G(L) = e^{g_0 L} = 10.80$---approximately one order of magnitude---without any adjustable fitting parameters. Because the 800-nm pump pulse has already decayed by $t=\tau_s$, the residual off-resonant pump-induced coherence is tiny ($|\rho_{51}^{(p)}(\tau_s)| = 4.8\times 10^{-9}$), producing a negligible coherent displacement $|\alpha_{\mathrm{coh}}(L)| = 1.5\times 10^{-4} \ll 1$; delayed single-pump amplification is therefore dominated by stimulated gain and spontaneous-emission diffusion ($\alpha_{\mathrm{coh}}\approx 0$ in Secs.~3.2--3.3), whereas $\xi(z)$ becomes active during pump--seed overlap or double-pump Ramsey excitation~\cite{li2020ramsey}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.96\linewidth]{Fig2_medium.png}
+    \caption{\rev{Stage~1 microscopic $\mathrm{N}_2/\mathrm{N}_2^+$ medium preparation with exact ab initio DVR branching ratios and collisional dephasing (parameters in Appendix~B). (a) Time evolution of the five $\mathrm{N}_2^+$ ionic populations driven by the $800\,\mathrm{nm}$ pump pulse (shaded intensity envelope; $10.02\%$ total ionization), establishing $\rho_{55}=0.02058 > \rho_{11}=0.01627$ at seed arrival $\tau_s=213\,\mathrm{fs}$. (b) Population inversion $w(t)=\rho_{55}-\rho_{11}$ for the full $X$--$A$--$B$ PPRM model ($w=+0.00431$, gain) versus a two-level ablation disabling $A^2\Pi_u$ coupling ($P_A=0$, $w=-0.03283$, loss). (c) Prepared inversion $w(\tau_s)$ versus relative pump intensity $I_p/I_{p,0}$. (d) Pump-intensity control of the excess noise factor $n_{\mathrm{sp}}=\rho_{55}/(\rho_{55}-\rho_{11})$, contrasted with an ideal quantum-limited amplifier ($n_{\mathrm{sp}}=1$).}}
+    \label{fig:2}
+\end{figure}
+
+To isolate what is physically specific to the microscopic $\mathrm{N}_2^+$ model of Eqs.~\eqref{eq:MBE1}--\eqref{eq:tunnel}, \autoref{fig:2}(b) presents a controlled ablation in which the $X^2\Sigma_g^+$--$A^2\Pi_u$ dipole coupling is switched off ($P_A=0$) while retaining identical ADK tunneling ionization and $X$--$B$ pump coupling. Without the $A^2\Pi_u$ vibrational reservoir, ground-state population remains trapped at $\rho_{11}=0.05333 > \rho_{55}=0.02050$, reversing the inversion to $w=-0.03283 < 0$ (net absorption rather than amplification). Figures~\ref{fig:2}(c) and \ref{fig:2}(d) further sweep the relative pump intensity $I_p/I_{p,0}\in[0.72,1.44]$, demonstrating that the interplay of nonlinear ADK tunneling ionization $\hat{T}$ and $X$--$A$--$B$ Rabi redistribution continuously controls both the prepared inversion $w(\tau_s)$ and the amplifier excess noise factor $n_{\mathrm{sp}}\in[3.81, 5.43]$. Because tunneling ionization inevitably populates $|1\rangle$ alongside $|5\rangle$, the $\mathrm{N}_2^+$ plasma gain medium operates intrinsically in a partially inverted regime ($n_{\mathrm{sp}} > 1$), providing a direct microscopic bridge from strong-field ionization physics to the quantum-noise budget of the amplified light field.
+
+\subsection{\revsec{Amplification of squeezed coherent states and matched-gain quantum-amplifier benchmark}}
+
+We now apply the exact Fokker--Planck propagator~\eqref{eq:chi_prop}--\eqref{eq:W_conv} to an input squeezed coherent state
+\begin{equation}
+\label{eq:squeeze_def}
+    |\alpha_0, r\rangle = \hat{D}(\alpha_0)\hat{S}(r)|0\rangle = \exp\!\left(\alpha_0\hat{a}^\dagger - \alpha_0^*\hat{a}\right)\exp\!\left[\frac{r}{2}\left(\hat{a}^2 - \hat{a}^{\dagger 2}\right)\right]|0\rangle\,,
+\end{equation}
+where $\hat{D}(\alpha_0)$ and $\hat{S}(r)$ are the phase-space displacement and single-mode squeezing operators, respectively, and $r\ge 0$ squeezes the amplitude quadrature $\hat{X}$ below the vacuum standard quantum limit (SQL) $\langle\Delta\hat{X}^2\rangle_{\mathrm{SQL}} = 1/4$ while anti-squeezing $\hat{P}$. Its exact input Wigner function is a normalized Gaussian centered at $\boldsymbol{\mu}_{\mathrm{in}} = (\mathrm{Re}\,\alpha_0,\mathrm{Im}\,\alpha_0)^T$ with covariance matrix $\mathbf{V}_{\mathrm{in}} = \mathrm{diag}\!\left(\frac{1}{4}e^{-2r}, \frac{1}{4}e^{2r}\right)$, reproducing $\int d^2\alpha\,W_{\mathrm{in}}(\alpha)=1$, $\langle\hat{n}\rangle_{\mathrm{in}}=|\alpha_0|^2+\sinh^2 r$, $\mathcal{P}_{\mathrm{in}}=1$, and sub-Poissonian Mandel parameter $Q_M^{\mathrm{in}}\simeq e^{-2r}-1 < 0$ for $\alpha_0\in\mathbb{R}$, $|\alpha_0|\gg \sinh r$.
+
+Under the exact Wigner Fokker--Planck evolution~\eqref{eq:W_conv}, the output state remains Gaussian with mean amplitude $\bar{\alpha}_{\mathrm{out}} = \kappa\alpha_0 + \alpha_{\mathrm{coh}}$ and $(x,p)$ covariance matrix
+\begin{equation}
+\label{eq:V_out}
+    \mathbf{V}_{\mathrm{out}} = G\,\mathbf{R}(\phi_{\mathrm{rot}})\,\mathbf{V}_{\mathrm{in}}\,\mathbf{R}^T(\phi_{\mathrm{rot}}) + \frac{\Sigma_0}{2}\,\mathbf{I}_2\,,
+\end{equation}
+where $\mathbf{R}(\phi_{\mathrm{rot}})$ is the $2\times 2$ rotation matrix by the dispersive phase angle $\phi_{\mathrm{rot}}$ and $\Sigma_0/2 = \frac{1}{4}[2N_{\mathrm{add}}-(G-1)] = \frac{1}{4}(2n_{\mathrm{sp}}-1)(G-1)$. From $\bar{\alpha}_{\mathrm{out}}$ and $\mathbf{V}_{\mathrm{out}}$, all operational observables follow analytically without approximation:
+\begin{align}
+\label{eq:gauss_obs}
+    \langle\hat{n}\rangle &= |\bar{\alpha}_{\mathrm{out}}|^2 + \mathrm{Tr}(\mathbf{V}_{\mathrm{out}}) - \frac{1}{2}\,, \qquad
+    \mathrm{Var}(\hat{n}) = 4\boldsymbol{\mu}_{\mathrm{out}}^T\mathbf{V}_{\mathrm{out}}\boldsymbol{\mu}_{\mathrm{out}} + 2\mathrm{Tr}(\mathbf{V}_{\mathrm{out}}^2) - \frac{1}{4}\,, \\
+\label{eq:gauss_purity}
+    Q_M &= \frac{\mathrm{Var}(\hat{n})}{\langle\hat{n}\rangle} - 1\,, \qquad
+    \mathcal{P}_{\mathrm{out}} = \mathrm{Tr}(\hat{\rho}_F^2) = \frac{1}{4\sqrt{\det\mathbf{V}_{\mathrm{out}}}}\,.
+\end{align}
+Here the Mandel parameter $Q_M$ quantifies departures from Poissonian photon statistics ($Q_M < 0$ indicates non-classical sub-Poissonian statistics, $Q_M = 0$ Poissonian coherent-state statistics, and $Q_M > 0$ super-Poissonian excess photon-number fluctuations), while quadrature squeezing in decibels is quantified relative to the vacuum SQL by $-10\log_{10}[4\,\mathrm{Var}(\hat{X})_{\min}]$ (positive values signify sub-SQL squeezing). The minimum quadrature variance $\mathrm{Var}(\hat{X})_{\min} = \frac{1}{4}[G e^{-2r} + (2n_{\mathrm{sp}}-1)(G-1)]$ remains below the SQL ($1/4$) if and only if
+\begin{equation}
+\label{eq:G_crit}
+    G < G_c(r, n_{\mathrm{sp}}) = 1 + \frac{1 - e^{-2r}}{2n_{\mathrm{sp}} - 1 + e^{-2r}} \le 1 + \frac{1}{2n_{\mathrm{sp}}-1}\,.
+\end{equation}
+For an ideal quantum-limited phase-insensitive amplifier ($n_{\mathrm{sp}}=1$), Eq.~\eqref{eq:G_crit} recovers the celebrated Caves 3-dB squeezing limit $G_c^{\mathrm{PIA}} = 2$ (corresponding to $10\log_{10} 2 \approx 3.01\,\mathrm{dB}$) as $r\to\infty$~\cite{caves1982quantum,hong1985conditions}. For the $\mathrm{N}_2^+$ air laser with Stage-1 value $n_{\mathrm{sp}}=4.776$, however, the upper bound tightens sharply to $G_c^{\mathrm{N}_2^+} = 1.117$.
+
+To characterize optical-phase statistics operationally at arbitrary photon numbers, we integrate the simultaneous-quadrature Husimi-$Q$ density radially to obtain the exact heterodyne phase distribution $P_Q(\phi) = \int_0^\infty r\,dr\,Q(r\cos\phi, r\sin\phi)$ and evaluate the $2\pi$-periodic Holevo phase uncertainty $\Delta\phi_H = \sqrt{|\langle e^{i\hat{\phi}}\rangle|^{-2}-1}$ with $\langle e^{i\hat{\phi}}\rangle = \int_{-\pi}^{\pi} e^{i\phi}P_Q(\phi)\,d\phi$~\cite{holevo1984covariant} (which avoids the $2\pi$ branch-cut ambiguity of ordinary linear variance and coincides with the standard deviation $\Delta\phi_Q$ for narrow phase distributions $\Delta\phi \ll 1$). In the strong-seed limit $|\alpha_0|\gg 1$ for a coherent input ($r=0$), Eqs.~\eqref{eq:V_out}--\eqref{eq:gauss_obs} yield the closed-form scaling laws
+\begin{equation}
+\label{eq:fluct_scaling}
+    \frac{\Delta n}{\langle n\rangle} \simeq \frac{1}{|\alpha_0|}\sqrt{\frac{1 + 2n_{\mathrm{sp}}(G-1)}{G}}\,, \qquad
+    \Delta\phi_H \simeq \Delta\phi_Q \simeq \frac{1}{\sqrt{2}|\alpha_0|}\sqrt{\frac{1 + n_{\mathrm{sp}}(G-1)}{G}}\,.
+\end{equation}
+Equation~\eqref{eq:fluct_scaling} cleanly disentangles universal linear-amplifier behavior from genuine $\mathrm{N}_2^+$ medium effects:
+\begin{itemize}
+    \item In an \emph{ideal quantum-limited PIA} ($n_{\mathrm{sp}}=1$, $\alpha_B=0$), the Husimi-$Q$ diffusion coefficient vanishes identically ($D_Q = \alpha_B = 0$), so the operational heterodyne phase uncertainty $\Delta\phi_Q^{\mathrm{PIA}} = (\sqrt{2}|\alpha_0|)^{-1}$ is \emph{strictly invariant with gain $G$}, while $\Delta n/\langle n\rangle$ increases by a factor $\sqrt{2}$ (and the absolute photon-number spread $\Delta n \propto G|\alpha_0|$ grows linearly with $G$).
+    \item In the \emph{partially inverted $\mathrm{N}_2^+$ air laser} ($n_{\mathrm{sp}} > 1$, $\alpha_B > 0$), lower-level absorption activates nonzero $Q$-space diffusion ($D_Q = \alpha_B > 0$), causing $\Delta\phi_Q$ to broaden by $\sqrt{n_{\mathrm{sp}} - (n_{\mathrm{sp}}-1)/G}$ (approaching $\sqrt{n_{\mathrm{sp}}} \approx 2.19\times$ at high gain, and $2.10\times$ at $G(L)=10.8$) while elevating the coherent-input $Q_M\simeq 2n_{\mathrm{sp}}(G-1)$ by $n_{\mathrm{sp}}\approx 4.78\times$ relative to a matched-gain ideal PIA.
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{Fig3_squeezed.png}
+    \caption{\rev{Exact Fokker--Planck amplification of squeezed coherent states ($|\alpha_0|=2439$, corresponding to the seed parameters in \autoref{tab:simulation_parameters_long}) in the $\mathrm{N}_2^+$ air laser ($n_{\mathrm{sp}}=4.78$, solid) benchmarked against a matched-gain ideal quantum-limited PIA ($n_{\mathrm{sp}}=1$, dashed); the top bar gives the shared legend for panels (b)--(d). (a) Centered $1\sigma$ Wigner covariance ellipses for $r=1.0$ at $G=1.5$ with dispersive rotation $\phi_{\mathrm{rot}}=-0.25\,\mathrm{rad}$. (b) Exact Mandel $Q_M(G)$; dotted line marks the Stage-1 single-pass gain $G(L)=10.8$. (c) Minimum quadrature squeezing (dB relative to SQL), contrasting the Caves 3-dB limit ($G=2$) with the tightened $\mathrm{N}_2^+$ bound ($G_c=1.12$). (d) Exact state purity $\mathcal{P}=\mathrm{Tr}(\hat{\rho}_F^2)$. (e) Relative photon-number uncertainty $\Delta n/\langle n\rangle$ versus Holevo phase uncertainty $\Delta\phi_H$ ($r=0$). (f) Exact heterodyne phase distribution $P_Q(\phi-\phi_0)$ at $G(L)=10.8$ ($r=0$), confirming gain-invariance for an ideal PIA versus $2.1\times$ broadening in $\mathrm{N}_2^+$.}}
+    \label{fig:3}
+\end{figure}
+
+Figure~\ref{fig:3} and \autoref{tab:benchmark_squeezed} present the complete quantitative comparison for the strong-seed amplitude $|\alpha_0|=2439$ across $r=0, 0.5, 1.0$ and four physically anchored gain checkpoints ($G=1.0$ input, $G=1.1$ just below $G_c^{\mathrm{N}_2^+}$, $G=2.0$ Caves 3-dB limit, and $G(L)=10.8$ Stage-1 single-pass gain). In \autoref{fig:3}(a), dispersive detuning rotates the squeezed Wigner ellipse while partial-inversion noise isotropically inflates both quadratures well beyond the matched-gain ideal PIA ellipse. In \autoref{fig:3}(b), exact amplitude squeezing ($r>0$) strictly \emph{reduces} the output Mandel parameter $Q_M$ relative to a coherent input ($r=0$) at every gain $G$: at $G(L)=10.8$, $Q_M$ drops from $93.62$ ($r=0$) to $86.80$ ($r=0.5$) and $84.28$ ($r=1.0$), compared with $19.60$, $12.78$, and $10.26$ for the matched-gain ideal PIA. (Conversely, phase squeezing $r<0$ places the anti-squeezed quadrature along the radial amplitude direction and increases $Q_M$.) Figures~\ref{fig:3}(c) and \ref{fig:3}(d) confirm the rapid loss of quadrature squeezing past $G_c=1.12$ and the accelerated purity collapse to $\mathcal{P}\approx 0.011$ at $G(L)=10.8$ (versus $0.049$ for ideal PIA). Finally, \autoref{fig:3}(e) and \autoref{fig:3}(f) directly visualize Eq.~\eqref{eq:fluct_scaling}: at $G(L)=10.8$, the heterodyne phase distribution $P_Q(\phi-\phi_0)$ of the ideal PIA overlaps the input distribution identically ($\Delta\phi_H = 2.90\times 10^{-4}\,\mathrm{rad}$), whereas the $\mathrm{N}_2^+$ air laser broadens it to $6.10\times 10^{-4}\,\mathrm{rad}$ due to lower-level absorption $\alpha_B>0$.
+
+\begin{table}[htb]
+\centering
+\caption{\rev{Exact quantum-optical observables for strong-seed squeezed coherent inputs ($|\alpha_0|=2439$) at four gain checkpoints in the $\mathrm{N}_2^+$ air laser ($n_{\mathrm{sp}}=4.776$) versus a matched-gain ideal quantum-limited PIA ($n_{\mathrm{sp}}=1$). Squeezing values $>0\,\mathrm{dB}$ indicate sub-SQL quadrature noise; $\Delta\phi_H$ is reported in units of $10^{-4}\,\mathrm{rad}$.}}
+\label{tab:benchmark_squeezed}
+\begin{revision}
+\small
+\renewcommand{\arraystretch}{1.02}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcrrrrrrrr@{}}
+\toprule
+Gain $G$ (regime) & $r$ & \multicolumn{4}{c}{$\mathrm{N}_2^+$ air laser ($n_{\mathrm{sp}}=4.776$)} & \multicolumn{4}{c}{Matched-gain ideal PIA ($n_{\mathrm{sp}}=1$)} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+ & & $Q_M$ & Sq.\,(dB) & $\mathcal{P}$ & $\Delta\phi_H$ & $Q_M$ & Sq.\,(dB) & $\mathcal{P}$ & $\Delta\phi_H$ \\
+\midrule
+$1.0$ (input)       & $0.0$ & $0.00$   & $0.00$   & $1.0000$ & $2.90$ & $0.00$   & $0.00$   & $1.0000$ & $2.90$ \\
+                    & $0.5$ & $-0.63$  & $+4.34$  & $1.0000$ & $3.95$ & $-0.63$  & $+4.34$  & $1.0000$ & $3.95$ \\
+                    & $1.0$ & $-0.86$  & $+8.69$  & $1.0000$ & $5.94$ & $-0.86$  & $+8.69$  & $1.0000$ & $5.94$ \\
+\addlinespace[3pt]
+$1.1$ ($<G_c$)      & $0.0$ & $+0.96$  & $-2.91$  & $0.5115$ & $3.36$ & $+0.20$  & $-0.79$  & $0.8333$ & $2.90$ \\
+                    & $0.5$ & $+0.26$  & $-1.00$  & $0.4543$ & $4.30$ & $-0.50$  & $+2.97$  & $0.8008$ & $3.95$ \\
+                    & $1.0$ & $+0.00$  & $-0.02$  & $0.3330$ & $6.18$ & $-0.75$  & $+6.04$  & $0.6988$ & $5.94$ \\
+\addlinespace[3pt]
+$2.0$ (Caves 3\,dB) & $0.0$ & $+9.55$  & $-10.23$ & $0.0948$ & $4.93$ & $+2.00$  & $-4.77$  & $0.3333$ & $2.90$ \\
+                    & $0.5$ & $+8.29$  & $-9.68$  & $0.0877$ & $5.61$ & $+0.74$  & $-2.39$  & $0.2992$ & $3.95$ \\
+                    & $1.0$ & $+7.82$  & $-9.46$  & $0.0697$ & $7.15$ & $+0.27$  & $-1.04$  & $0.2233$ & $5.94$ \\
+\addlinespace[3pt]
+$10.8$ (nominal $L$) & $0.0$ & $+93.62$ & $-19.76$ & $0.0106$ & $6.10$ & $+19.60$ & $-13.14$ & $0.0485$ & $2.90$ \\
+                    & $0.5$ & $+86.80$ & $-19.43$ & $0.0100$ & $6.67$ & $+12.78$ & $-11.39$ & $0.0431$ & $3.95$ \\
+                    & $1.0$ & $+84.28$ & $-19.31$ & $0.0085$ & $8.00$ & $+10.26$ & $-10.52$ & $0.0315$ & $5.94$ \\
+\bottomrule
+\end{tabular}
+\end{revision}
+\end{table}
+
+\subsection{\revsec{Wigner interference fringes, photon-number parity, and Pegg--Barnett phase of Schr\"odinger cat states}}
+
+We next examine the amplification of an even Schr\"odinger cat state---a symmetric coherent superposition of two oppositely displaced coherent states containing only even photon numbers $n=0,2,4,\dots$ in the photon-number (Fock) basis $|n\rangle$,
+\begin{equation}
+\label{eq:cat_def}
+    |\psi_{\mathrm{cat}}\rangle = \mathcal{N}\left(|\gamma\rangle + |-\gamma\rangle\right), \qquad \mathcal{N} = \frac{1}{\sqrt{2\left(1 + e^{-2\gamma^2}\right)}}\,, \quad (\gamma\in\mathbb{R})\,,
+\end{equation}
+whose non-classical coherence manifests directly as sign-alternating interference fringes in the Wigner function and the complete absence of odd photon numbers in $P(n)$. Solving the exact characteristic-function propagator~\eqref{eq:chi_prop} yields the exact closed-form output Wigner function (Appendix~A):
+\begin{equation}
+\label{eq:W_cat_out}
+    W_{\mathrm{out}}^{\mathrm{cat}}(\alpha) = \frac{\mathcal{N}^2}{\pi v}\left\{ e^{-\frac{|\tilde{\alpha}-\bar{\gamma}|^2}{v}} + e^{-\frac{|\tilde{\alpha}+\bar{\gamma}|^2}{v}} + 2\,\mathcal{V}_{\mathrm{fringe}}\,e^{-\frac{|\tilde{\alpha}|^2}{v}}\cos\!\left[\frac{2\sqrt{G}\gamma}{v}\,\mathrm{Im}\!\left(e^{-i\phi_{\mathrm{rot}}}\tilde{\alpha}\right)\right] \right\},
+\end{equation}
+where $v = \frac{1}{2} + N_{\mathrm{add}}$, $\tilde{\alpha} = \alpha - \alpha_{\mathrm{coh}}$, $\bar{\gamma} = \kappa\gamma$, and the exact interference-fringe visibility factor is
+\begin{equation}
+\label{eq:cat_vis}
+    \mathcal{V}_{\mathrm{fringe}}(G, n_{\mathrm{sp}}, \gamma) = \exp\!\left[-2\gamma^2\frac{2\Sigma_0}{1+2N_{\mathrm{add}}}\right] = \exp\!\left[-2\gamma^2\frac{(2n_{\mathrm{sp}}-1)(G-1)}{1 + 2n_{\mathrm{sp}}(G-1)}\right].
+\end{equation}
+Direct integration verifies $\int d^2\alpha\,W_{\mathrm{out}}^{\mathrm{cat}}(\alpha) = 1$ identically for all $G, N_{\mathrm{add}}, \gamma$. Moreover, the exact output photon-number variance (for $\alpha_{\mathrm{coh}}=0$) and state purity take the closed forms
+\begin{align}
+\label{eq:cat_varn}
+    \mathrm{Var}(\hat{n}_{\mathrm{out}}) &= G^2\mathrm{Var}(\hat{n}_{\mathrm{in}}) + G(2N_{\mathrm{add}}-G+1)\langle\hat{n}_{\mathrm{in}}\rangle + N_{\mathrm{add}}(N_{\mathrm{add}}+1)\,, \\
+\label{eq:cat_purity}
+    \mathcal{P}_{\mathrm{out}}^{\mathrm{cat}} &= \frac{\mathcal{N}^4}{v}\left[1 + e^{-\frac{2G\gamma^2}{v}} + \mathcal{V}_{\mathrm{fringe}}^2\left(1 + e^{-\frac{2G\gamma^2}{v}}\right) + 4e^{-2\gamma^2}\right],
+\end{align}
+with $\langle\hat{n}_{\mathrm{in}}\rangle = \gamma^2\tanh(\gamma^2)$ and $\mathrm{Var}(\hat{n}_{\mathrm{in}}) = \gamma^4\operatorname{sech}^2(\gamma^2) + \gamma^2\tanh(\gamma^2)$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{Fig4_cat_wigner.png}
+    \caption{\rev{Exact Wigner-function interference fringes, photon-number statistics, and Pegg--Barnett phase evolution of an even Schr\"odinger cat state ($\gamma=2.0$). (a) Input Wigner function $W_{\mathrm{in}}(\alpha)$ exhibiting strong negative interference fringes ($N_W = 0.588$). (b) Output after a matched-gain ideal PIA ($G=1.08$, $n_{\mathrm{sp}}=1$, $\phi_{\mathrm{rot}}=-0.20\,\mathrm{rad}$), retaining clear rotated negative fringes ($N_W=0.323$). (c) Output after the $\mathrm{N}_2^+$ air laser ($G=1.08$, $n_{\mathrm{sp}}=4.78$, $\phi_{\mathrm{rot}}=-0.20\,\mathrm{rad}$), showing nearly $40\times$ stronger suppression of Wigner negativity ($N_W=0.008$). (d) Decay of Kenfack--\.Zyczkowski Wigner negativity volume $N_W$ and fringe visibility $\mathcal{V}_{\mathrm{fringe}}$ versus gain $G$. (e) Exact Fock-space $P(n)$ showing washout of even parity at $G=1.40$. (f) Exact Pegg--Barnett phase distribution $P_{\mathrm{PB}}(\phi)$ at $G=1.40$ ($\phi_{\mathrm{rot}}=-0.25\,\mathrm{rad}$), revealing dispersive rotation and angular broadening.}}
+    \label{fig:4}
+\end{figure}
+
+Figure~\ref{fig:4} reveals how the phase-space response of the $\mathrm{N}_2^+$ medium reshapes the cat-state interference structure. To resolve the interference fringes clearly in phase space, \autoref{fig:4}(a)--(c) display a mesoscopic cat state ($\gamma=2.0$) quantified by the Kenfack--\.Zyczkowski Wigner negativity volume $N_W = \int d^2\alpha\,|W(\alpha)| - 1 = 2\int_{W<0} d^2\alpha\,|W(\alpha)| \ge 0$~\cite{kenfack2004negativity}, which vanishes if and only if $W(\alpha)\ge 0$ everywhere and directly measures non-classical phase-space negativity. Starting from $N_W = 0.588$ in \autoref{fig:4}(a), a mild amplification of $G=1.08$ with dispersive detuning rotation $\phi_{\mathrm{rot}}=-0.20\,\mathrm{rad}$ leaves crisp rotated negative fringes in the ideal PIA ($N_W=0.323$, \autoref{fig:4}(b)), whereas the $\mathrm{N}_2^+$ air laser at identical gain suppresses the negativity by nearly a factor of $40$ down to $N_W=0.008$ (\autoref{fig:4}(c)). Equation~\eqref{eq:cat_vis} explains this extreme sensitivity: the initial fringe-decoherence rate scales both with $\gamma^2$ and with $(2n_{\mathrm{sp}}-1) \approx 8.6$, so partial inversion accelerates cat-state decoherence dramatically (\autoref{fig:4}(d)). For a larger cat state with $\gamma=10$ at $G=1.05$, $\mathcal{V}_{\mathrm{fringe}}$ already plunges to $7.3\times 10^{-26}$ in $\mathrm{N}_2^+$ (versus $1.1\times 10^{-4}$ in ideal PIA), and at $G=10$ the output is a classical two-lobe displaced thermal mixture with $Q_M=84.19$ and $\mathcal{P}=0.0058$ (versus $Q_M=17.92$ and $\mathcal{P}=0.0263$ in ideal PIA). Independent Fock-space GKSL simulations at $G=1.40$ further show in \autoref{fig:4}(e) how each spontaneous-emission photon addition ($\hat{a}^\dagger|2k\rangle \propto |2k+1\rangle$) flips photon-number parity, rapidly populating odd Fock states and erasing the input even parity, while the canonical Pegg--Barnett phase distribution $P_{\mathrm{PB}}(\phi) = (2\pi)^{-1}\sum_{m,n}e^{i(n-m)\phi}\rho_{mn}$ (the ideal, measurement-noise-free phase distribution constructed from the Pegg--Barnett Hermitian phase eigenstates)~\cite{pegg1989phase} in \autoref{fig:4}(f) cleanly captures both the dispersive phase rotation $\phi_{\mathrm{rot}}$ and the angular broadening of the two opposite phase lobes.
+
+\subsection{\revsec{Independent multi-method validation and gain-saturation comparison}}
+
+To verify the mathematical consistency of our Fokker--Planck model beyond any phase-space approximation, we cross-checked four independent computational methods at $G=1.40$, $n_{\mathrm{sp}}=4.776$, and $\phi_{\mathrm{rot}}=-0.25\,\mathrm{rad}$: (i) the exact analytical Fokker--Planck propagator~\eqref{eq:W_conv}, (ii) direct numerical integration of the 2D Wigner Fokker--Planck PDE~\eqref{eq:FP_real} using a fourth-order Runge--Kutta (RK4) pseudospectral fast-Fourier-transform (FFT) solver (evaluating phase-space derivatives spectrally with step size constrained by the Courant--Friedrichs--Lewy (CFL) numerical stability condition), (iii) direct Hilbert-space integration of the GKSL master equation~\eqref{eq:GKSL} in a truncated photon-number (Fock) basis ($N_{\mathrm{dim}}=100$), and (iv) exact 4D doubled positive-$P$ It\^o stochastic differential equations ($3\times 10^5$ trajectories retaining both $\alpha$ and $\beta^*$).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{Fig5_validation_sat.png}
+    \caption{\rev{Independent numerical validation and Carmichael Ch.~7 gain-saturation comparison. (a) Three-way agreement of the output Wigner slice $W(x,p_{\max})$ for a squeezed coherent state ($\alpha_0=2.0$, $r=0.6$, $G=1.40$, $n_{\mathrm{sp}}=4.78$, $\phi_{\mathrm{rot}}=-0.25\,\mathrm{rad}$) from the exact analytical propagator, the 2D pseudospectral Fokker--Planck PDE ($L_2 = 5.8\times 10^{-12}$), and Fock-space GKSL evolution ($N_{\mathrm{dim}}=100$). (b) Verification of the exact purity-loss theorem~\eqref{eq:purity_theorem} (lines) against Fock-space GKSL simulations (circles) for $|\alpha_0=2\rangle$ under pure loss ($\alpha_A=0$), pure inverted amplification ($\alpha_B=0$), and partially inverted $\mathrm{N}_2^+$ amplification. (c) Direct 2D Fokker--Planck PDE comparison between the linear weak-seed limit ($n_s\to\infty$, $Q_M=3.57$) and the Carmichael Vol.~1 Ch.~7 gain-saturated extension ($n_s=100$, $Q_M=2.85$; $n_s=25$, $Q_M=1.88$) for $|\alpha_0=3\rangle$.}}
+    \label{fig:5}
+\end{figure}
+
+As demonstrated in \autoref{fig:5}(a), the global root-mean-square error $L_2 = \left[\int d^2\alpha\,|W_{\mathrm{PDE}}-W_{\mathrm{an}}|^2\right]^{1/2}$ between the 2D PDE and analytical Fokker--Planck solutions is $L_2 = 5.80\times 10^{-12}$ for the squeezed state ($\alpha_0=2.0,r=0.6$) and $L_2 = 9.79\times 10^{-13}$ for the cat state ($\gamma=2.0$), while the independent Fock-space GKSL solver reproduces $\langle\hat{n}\rangle=8.077799$, $\mathrm{Var}(\hat{n})=31.250908$, $Q_M=2.868741$, $\mathrm{Var}(\hat{X})_{\min}=0.960588$, and $\mathcal{P}=0.179596$ to seven significant figures (with trace error $3.3\times 10^{-16}$), and the exact 4D positive-$P$ SDE agrees within Monte Carlo sampling error ($\langle\hat{n}\rangle=8.089$, $Q_M=2.857$). Figure~\ref{fig:5}(b) further validates the purity-loss theorem~\eqref{eq:purity_theorem} across pure absorption ($\mathcal{P}(z)\equiv 1$), ideal complete-inversion amplification ($\alpha_B=0$, purity lost purely via light--matter entanglement), and partially inverted amplification ($\alpha_A>\alpha_B>0$).
+
+Finally, \autoref{fig:5}(c) exploits the 2D pseudospectral PDE solver to compare our weak-seed linear Fokker--Planck equation ($n_s\to\infty$) directly against the phenomenological Carmichael gain-saturated Fokker--Planck extension~\eqref{eq:FP_sat}~\cite{carmichael1999statistical} at finite saturation photon numbers $n_s=100$ and $n_s=25$. As the seed field approaches saturation, intensity-dependent gain clamping (compression of the outer high-amplitude wing relative to the core) narrows the radial Wigner profile and suppresses super-Poissonian photon-number fluctuations ($Q_M$ drops from $3.57$ in the linear regime to $2.85$ at $n_s=100$ and $1.88$ at $n_s=25$). This confirms that our weak-seed linear Fokker--Planck model represents the exact unsaturated limit of the general laser Fokker--Planck formalism, while providing a straightforward numerical pathway into the saturated air-lasing regime.
+\end{revision}
+
+\section{Conclusions}
+
+\begin{revision}
+In conclusion, we have formulated and validated a two-stage open-quantum-system and phase-space Fokker--Planck framework to describe light-field quantum-state evolution in the $\mathrm{N}_2^+$ air-laser system. By coupling the microscopic six-level optical Bloch dynamics---incorporating ADK tunneling ionization with ab initio DVR branching ratios, collisional dephasing, and $X^2\Sigma_g^+$--$A^2\Pi_u$--$B^2\Sigma_u^+$ post-ionization population redistribution---directly to a CPTP spatial GKSL master equation and exact $s$-ordered Fokker--Planck equations, our approach eliminates uncontrolled phase-space marginalizations, guarantees exact trace normalization and canonical commutation relations, and reproduces the semiclassical Maxwell--Bloch mean-field equation identically.
+
+Our results establish a direct, quantitative link between the microscopic strong-field preparation of the $\mathrm{N}_2^+$ plasma and the quantum statistics of the amplified optical field. Because $A^2\Pi_u$-assisted population redistribution achieves only partial inversion between $B^2\Sigma_u^+(v=0)$ and $X^2\Sigma_g^+(v=0)$, the $\mathrm{N}_2^+$ air-laser medium carries an intrinsic, pump-tunable excess spontaneous-emission noise factor $n_{\mathrm{sp}} = \rho_{55}/(\rho_{55}-\rho_{11}) \approx 4.78$ at nominal pump intensity (yielding single-pass gain $G(L)=10.8$ over $L=0.01\,\mathrm{mm}$). Quantitative benchmarking against a matched-gain ideal quantum-limited phase-insensitive amplifier ($n_{\mathrm{sp}}=1$) reveals three clear non-classical signatures of this partial inversion: (i) the quadrature-squeezing survival threshold tightens from the Caves 3-dB limit ($G=2$) to $G_c \approx 1.12$; (ii) the initial Schr\"odinger cat-state fringe-decoherence rate increases by $2n_{\mathrm{sp}}-1 \approx 8.6$ (suppressing Wigner negativity $N_W$ at $G=1.08$ by nearly a factor of $40$) while undergoing dispersive detuning rotation and photon-number parity washout; and (iii) while ideal quantum-limited amplification preserves the operational heterodyne phase width $\Delta\phi_Q$ identically, lower-level absorption ($\alpha_B>0$) in $\mathrm{N}_2^+$ induces genuine phase broadening approaching $\sqrt{n_{\mathrm{sp}}}\approx 2.19\times$ ($2.10\times$ at $G(L)=10.8$) alongside an $n_{\mathrm{sp}}$-fold enhancement of the coherent-input output Mandel $Q_M$ parameter. Cross-verified across analytical propagation, direct 2D Fokker--Planck PDE integration (including a phenomenological Carmichael gain-saturated extension), exact Fock-space GKSL evolution, and 4D positive-$P$ trajectories, this framework provides a rigorous bridge between strong-field air-laser dynamics and continuous-variable quantum optics; extending it to broadband non-Markovian femtosecond ringing and collective multi-ion superradiant correlations represents a natural next step.
+\end{revision}
+
+\section*{Acknowledgments}
+The authors thank Fengxiao Sun for helpful discussions.
+This work was supported by the National Key R\&D Program of China (Grant No.~2023YFA1406801), the National Natural Science Foundation of China (Grants No.~12174009, 92250303, 12234002, 12595343), and Beijing Natural Science Foundation (Grant No.~Z220008).
+M.~F.~C.~acknowledges support by the Quantum Science and Technology-National Science and Technology Major Project (Grant No. 2025ZD0301000), the National Key Research and Development Program of China (Grant No. 2023YFA1407100), the Guangdong Province Science and Technology Major Project (Future functional materials under extreme conditions - 2021B0301030005) and the National Natural Science Foundation of China (Grant No. 12574092).
+
+\begin{revision}
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{\revsec{Derivation of the GKSL master equation, purity theorem, and exact Fokker--Planck propagator}}
+
+\subsection{\revsec{Born--Markov reduction of the joint light--matter dynamics}}
+Consider the single quantized optical mode $\hat{a}$ (quantization volume $V$) propagating across an optically thin spatial slice $[z, z+\Delta z]$ containing $N = n V$ independent $\mathrm{N}_2^+$ ions, each prepared by Stage~1 in the reduced two-level sub-block $\rho_{\mathrm{ion}} = \rho_{11}|1\rangle\langle 1| + \rho_{55}|5\rangle\langle 5| + \rho_{51}^{(p)}|5\rangle\langle 1| + \rho_{15}^{(p)}|1\rangle\langle 5|$ (plus orthogonal spectator states $|0\rangle,|2\rangle,|3\rangle,|4\rangle$ decoupled from the 391-nm transition). Expanding the joint density operator $\hat{\rho}_{\mathrm{tot}} = \hat{\rho}_F\otimes\rho_{\mathrm{ion}}$ under Eq.~\eqref{eq:H_quant} in the Born--Markov approximation with transverse dipole relaxation rate $\gamma_\perp = \Gamma + \Gamma_b/2$~\cite{Scully1997,carmichael1999statistical,breuer2002theory} gives:
+\begin{itemize}
+    \item \emph{First order in $g$:} Since $\mathrm{Tr}_{\mathrm{mol}}(\hat{\sigma}_{15}\rho_{\mathrm{ion}})=\rho_{51}^{(p)}$ and $\mathrm{Tr}_{\mathrm{mol}}(\hat{\sigma}_{51}\rho_{\mathrm{ion}})=\rho_{15}^{(p)}$, tracing over the $N=n V$ molecular states yields $-i N g\left[\rho_{51}^{(p)}\hat{a}^\dagger + \rho_{15}^{(p)}\hat{a},\,\hat{\rho}_F\right]$, which converts via $dt = dz/c$ and $\mathcal{E}_0^2 = \hbar\omega_s/(2\epsilon_0 V)$ into the coherent displacement generator $[\xi(z)\hat{a}^\dagger - \xi^*(z)\hat{a},\hat{\rho}_F]$ with $\xi(z) = \frac{i}{2\mathcal{E}_0}\frac{2\pi n P_{B,\mathrm{eff}}}{\epsilon_0\lambda_{51}}\rho_{51}^{(p)}(z)$ in Eqs.~\eqref{eq:GKSL} and \eqref{eq:beta_xi}.
+    \item \emph{Second order in $g$:} Adiabatic elimination of the fast seed-induced dipole correlation functions $\int_0^\infty d\tau\,e^{-(\gamma_\perp \pm i\Delta)\tau} = (\gamma_\perp \pm i\Delta)^{-1} = \frac{\gamma_\perp \mp i\Delta}{\gamma_\perp^2 + \Delta^2}$ (for emission $+$ and absorption $-$, respectively) yields the Lamb/dispersive frequency shift $i\beta_{\mathrm{disp}}(z)[\hat{a}^\dagger\hat{a},\hat{\rho}_F]$ from the imaginary part and the two Lindblad dissipators $\alpha_A(z)\mathcal{D}[\hat{a}^\dagger]\hat{\rho}_F + \alpha_B(z)\mathcal{D}[\hat{a}]\hat{\rho}_F$ from the real part, where the upper-state population $\rho_{55}$ drives photon creation ($\mathcal{D}[\hat{a}^\dagger]$) and the lower-state population $\rho_{11}$ drives photon annihilation ($\mathcal{D}[\hat{a}]$).
+\end{itemize}
+Converting interaction time $dt = dz/c$ with $N = n V$ cancels the mode volume $V$ identically and yields the cross section~\eqref{eq:sigma_eff}, ensuring exact agreement with the semiclassical Maxwell--Bloch propagation constant in Eq.~\eqref{eq:MBE2} under $E_s = 2\mathcal{E}_0\langle\hat{a}\rangle$.
+
+\subsection{\revsec{Proof of the exact purity-loss theorem}}
+For any operator $\hat{O}$ and Hermitian density operator $\hat{\rho}_F$, algebraic rearrangement gives the exact trace identity
+\begin{equation}
+    \mathrm{Tr}\!\left(\hat{\rho}_F\,\mathcal{D}[\hat{O}]\hat{\rho}_F\right) = -\frac{1}{2}\mathrm{Tr}\!\left([\hat{\rho}_F,\hat{O}][\hat{\rho}_F,\hat{O}]^\dagger\right) + \frac{1}{2}\mathrm{Tr}\!\left(\hat{\rho}_F^2[\hat{O},\hat{O}^\dagger]\right).
+\end{equation}
+Since unitary Hamiltonian commutators conserve $\mathrm{Tr}(\hat{\rho}_F^2)$, substituting $\hat{O}=\hat{a}^\dagger$ ($[\hat{a}^\dagger,\hat{a}]=-1$) and $\hat{O}=\hat{a}$ ($[\hat{a},\hat{a}^\dagger]=+1$) into $\frac{d\mathcal{P}}{dz} = 2\mathrm{Tr}(\hat{\rho}_F\partial_z\hat{\rho}_F)$ and using $\mathrm{Tr}([\hat{\rho}_F,\hat{a}^\dagger][\hat{\rho}_F,\hat{a}^\dagger]^\dagger) = \mathrm{Tr}([\hat{\rho}_F,\hat{a}][\hat{a}^\dagger,\hat{\rho}_F])$ yields Eq.~\eqref{eq:purity_theorem} directly.
+
+\subsection{\revsec{Exact characteristic-function solution of the $s$-ordered Fokker--Planck equation}}
+Applying the adjoint GKSL generator of Eq.~\eqref{eq:GKSL} to the displacement operator $\hat{D}(\lambda) = e^{\lambda\hat{a}^\dagger - \lambda^*\hat{a}}$ and multiplying by $e^{\frac{s}{2}|\lambda|^2}$ gives the exact first-order partial differential equation for $\chi(\lambda,\lambda^*;s,z)$:
+\begin{equation}
+\label{eq:chi_pde}
+    \frac{\partial\chi}{\partial z} = \left[\left(\frac{g_0}{2}-i\beta_{\mathrm{disp}}\right)\lambda\frac{\partial}{\partial\lambda} + \left(\frac{g_0}{2}+i\beta_{\mathrm{disp}}\right)\lambda^*\frac{\partial}{\partial\lambda^*} + \left(\xi^*\lambda - \xi\lambda^*\right) - D_s(z)|\lambda|^2\right]\chi\,.
+\end{equation}
+Solving Eq.~\eqref{eq:chi_pde} by the method of characteristics immediately yields Eq.~\eqref{eq:chi_prop}, whose 2D complex Fourier transform produces Eq.~\eqref{eq:W_conv} as well as the exact closed-form Wigner functions for squeezed coherent states (Eq.~\eqref{eq:V_out}) and even Schr\"odinger cat states (Eq.~\eqref{eq:W_cat_out}).
+
+\section{\revsec{Simulation parameters}}
+All microscopic $\mathrm{N}_2/\mathrm{N}_2^+$ parameters are taken directly from Ref.~\cite{li2020ramsey} (Supplement~1, Table~S1 and Eq.~S30) and are summarized by physical category in \autoref{tab:simulation_parameters_long}.
+
+\begin{table}[htb]
+\centering
+\caption{\rev{Microscopic $\mathrm{N}_2/\mathrm{N}_2^+$ and optical simulation parameters used in this work (following Ref.~\cite{li2020ramsey}).}}
+\label{tab:simulation_parameters_long}
+\begin{revision}
+\footnotesize
+\renewcommand{\arraystretch}{1.00}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{80mm}@{}}
+\toprule
+Symbol & Value & Physical meaning \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Pump and seed optical pulses}} \\
+\(A_p,\,A_s\) & \({1.5523\times 10^{14}}\), \({2.2\times 10^{8}}\,\mathrm{W/cm}^2\) & Peak intensities of \(800\,\mathrm{nm}\) pump and \(400\,\mathrm{nm}\) seed \\
+\(E_{p1}\) & \({2.418\times 10^{10}}\,\mathrm{V/m}\) & Effective peak pump field \(\cos\theta\sqrt{2A_p/(c\epsilon_0)}\) \\
+\(\lambda_p,\,\lambda_s\) & \(800\), \(400\,\mathrm{nm}\) & Central wavelengths of pump and seed pulses \\
+\(\omega_p,\,\omega_s\) & \({2.36\times 10^{15}}\), \({4.71\times 10^{15}}\,\mathrm{rad/s}\) & Angular frequencies of pump and seed pulses \\
+\(\tau_p,\,\tau_s,\,\tau_{sp}\) & \(113\), \(213\), \(100\,\mathrm{fs}\) & Pump/seed arrival times and delay \(\tau_{sp}=\tau_s-\tau_p\) \\
+\(\tau\) & \(20\,\mathrm{fs}\) & Gaussian width in \(\exp[-(t-\tau_0)^2/(2\tau^2)]\) \\
+\(V\) & \({4.028\times 10^{-16}}\,\mathrm{m}^3\) & Effective seed mode volume (giving \(|\alpha_0|=E_{\mathrm{peak}}/(2\mathcal{E}_0)=2439\)) \\
+\addlinespace[3.5pt]
+\multicolumn{3}{@{}l}{\textit{$\mathrm{N}_2/\mathrm{N}_2^+$ medium, transitions, and relaxation}} \\
+\(n,\,L,\,\theta\) & \({6.56\times 10^{15}}\,\mathrm{mm}^{-3}\), \(0.01\,\mathrm{mm}\), \(\pi/4\) & \(\mathrm{N}_2\) density, medium length (\(G(L)=10.80\)), alignment \\
+\(P_A,\,P_B\) & \({2.21\times 10^{-30}}\), \({6.41\times 10^{-30}}\,\mathrm{C{\cdot}m}\) & Dipole moments for \(X^2\Sigma_g^+\!\to A^2\Pi_u\) and \(B^2\Sigma_u^+\) \\
+\(\lambda_{21,31,41};\,\lambda_{51}\) & \(1109\), \(919\), \(786.5\); \(391\,\mathrm{nm}\) & Transition wavelengths \(|1\rangle\!\to\!|2,3,4\rangle\) and \(|1\rangle\!\to\!|5\rangle\) \\
+\(\omega_2,\,\omega_3\) & \({1.70\times 10^{15}}\), \({4.82\times 10^{15}}\,\mathrm{rad/s}\) & Bare transition frequencies \(|1\rangle\!\to\!|2\rangle\) and \(|1\rangle\!\to\!|5\rangle\) \\
+\(v_1,\,v_2\) & \({3.51\times 10^{14}}\), \({6.97\times 10^{14}}\,\mathrm{rad/s}\) & Vibrational splittings of \(|3\rangle,|4\rangle\) relative to \(|2\rangle\) \\
+\(\Delta_2,\,\Delta_3,\,\Delta_4\) & \({6.67\times 10^{14}}\), \({3.05\times 10^{14}}\), \({-4.04\times 10^{13}}\,\mathrm{rad/s}\) & Pump detunings \(\omega_p - 2\pi c/\lambda_{j1}\) \\
+\(\Delta_5^{p},\,\Delta_5^{s}\) & \({-2.46\times 10^{15}}\), \({-1.08\times 10^{14}}\,\mathrm{rad/s}\) & Pump and seed detunings on \(|1\rangle\!\to\!|5\rangle\) \\
+\(\Gamma;\,\Gamma_a,\,\Gamma_b\) & \(0.042\); \({1.257\times 10^{-4}}\), \({6.39\times 10^{-7}}\,\mathrm{rad/ps}\) & Collisional dephasing; radiative decay of \(A^2\Pi_u, B^2\Sigma_u^+\) \\
+\(\gamma_\perp\) & \({4.20\times 10^{10}}\,\mathrm{rad/s}\) & Transverse coherence decay rate \(\Gamma + \Gamma_b/2\) \\
+\(\Omega_p,\,\Omega_f,\,\Omega_s\) & \(P_A E_p/\hbar\), \(P_B E_p/\hbar\), \(P_B E_s/\hbar\) & Pump and seed Rabi frequencies \\
+\addlinespace[3.5pt]
+\multicolumn{3}{@{}l}{\textit{ADK tunneling ionization and ab initio DVR branching ratios}} \\
+\(I_p,\,W_0\) & \(15.58\,\mathrm{eV}\), \({3.13431\times 10^{20}}\,\mathrm{Hz}\) & \(\mathrm{N}_2\) ionization potential and ADK prefactor \\
+\(F_{00},\,F_{11}\) & \(-1\), \(0.55825\) & Branching ratios for neutral \(|0\rangle\) and \(X^2\Sigma_g^+\) (\(|1\rangle\)) \\
+\(F_{22},\,F_{33},\,F_{44}\) & \(0.05305\), \(0.06259\), \(0.05202\) & Branching ratios for \(A^2\Pi_u\) (\(|2\rangle,|3\rangle,|4\rangle\)) \\
+\(F_{55},\,F_{\mathrm{other}}\) & \(0.17885\), \(0.09524\) & Branching ratios for \(B^2\Sigma_u^+\) (\(|5\rangle\)) and spectator states (\(\sum_{i=1}^5 F_{ii}=0.90476\)) \\
+\bottomrule
+\end{tabular}
+\end{revision}
+\end{table}
+\end{revision}
+
+\FloatBarrier
+\data{All simulation code and numerical data supporting the findings of this study are available from the corresponding authors upon reasonable request.}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{manuscript}
+\end{document}

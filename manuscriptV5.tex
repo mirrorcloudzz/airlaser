@@ -1,0 +1,507 @@
+%\documentclass{article}
+\documentclass[%
+ preprint,
+ pra,
+superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+ %prl,
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+% \usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+% \usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% % Useful packages
+% \usepackage{amsmath}
+% \usepackage{graphicx}
+\usepackage{xcolor}
+
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\usepackage{color}
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{siunitx}
+\usepackage{upgreek}
+\usepackage{braket}
+\usepackage{longtable}
+\usepackage{bm}% bold math
+\usepackage{xcolor}
+
+\newcommand{\rev}[1]{\textcolor{blue}{#1}}
+%\usepackage{hyperref}% add hypertext capabilities
+%\usepackage[mathlines]{lineno}% Enable numbering of text and display math
+%\linenumbers\relax % Commence numbering lines
+
+
+\usepackage{subfigure}
+
+\usepackage{xspace}
+\usepackage[textsize=footnotesize]{todonotes}
+\newcommand{\zlnote}[1]{\todo[color=brown!40]{ZL: #1}}%
+\newcommand{\zlinline}[1]{\todo[inline,color=brown!40]{ZL: #1}}%
+\newenvironment{revision}
+{\color{blue}}
+{}
+\begin{document}
+
+
+\title{Light field evolution in $\mathrm{N}_2^+$ air-laser system}
+\author{Xiaolong Dong}
+\email{These authors contributed equally to this work.}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+\affiliation{University of W\"urzburg, Institute of Theoretical Physics and Astrophysics, Am Hubland, 97074, W\"urzburg, Germany}
+
+\author{Zhou Liang}
+\email{These authors contributed equally to this work.}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+
+
+%\author{Adriana P\'alffy}
+%\affiliation{University of W\"urzburg, Institute of Theoretical Physics and Astrophysics, Am Hubland, 97074, W\"urzburg, Germany}
+
+\author{Zhongchen Xin}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+
+% \author{Ming Zhang}
+% \affiliation{Key Laboratory for Laser Plasmas (Ministry of Education) and School of Physics and Astronomy, Collaborative Innovation Center for IFSA (CICIFSA), Shanghai Jiao Tong University, Shanghai 200240, China.}
+
+% \author{Gaoxing Song}
+% \affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+
+% \author{Chen Zhang}
+% \affiliation{Department of Physics, Oxford University, Oxford OX1 3PU, United Kingdom}
+
+\author{Zan Nie}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+
+\author{Lixin He}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+
+\author{Min Li}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+
+\author{Chengyin Wu}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+
+\author{Marcelo F. Ciappina}
+\email{marcelo.ciappina@gtiit.edu.cn}
+\affiliation{Department of Physics, Guangdong Technion - Israel Institute of Technology, 241 Daxue Road, Shantou, Guangdong, 515063, China.}
+\affiliation{Technion -- Israel Institute of Technology, Haifa, 32000, Israel}
+\affiliation{Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion - Israel Institute of Technology, 241 Daxue Road, Shantou, Guangdong, 515063, China.}
+
+\author{Haitan Xu}
+\email{haitanxu@nju.edu.cn}
+\affiliation{School of Materials Science and Intelligent Engineering, Nanjing University, Suzhou 215163, China.}
+\affiliation{Shishan Laboratory, Nanjing University, Suzhou, Jiangsu 215163, China.}
+
+\author{Zheng Li}
+\email{zhengli@wit.edu.cn}
+\affiliation{School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China.}
+
+
+\author{Peixiang Lu}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+\affiliation{School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+
+
+\begin{abstract}
+N$_2^+$ air lasing is a cavity-free superfluorescent emission induced by a strong ultrafast laser pulse. Within a semiclassical framework for light--matter interaction, we develop a theoretical method to compute the evolution of quantum states during the amplification process in $\mathrm{N}_2^+$ air lasing. The method decomposes complex quantum states into coherent-state components using the Glauber--Sudarshan $P$ representation. Using this approach, we investigate the amplification dynamics of \rev{two representative quantum states, the squeezed coherent state and the cat state, which serve as benchmark inputs for demonstrating information more clearly resolved by a quantum-state description}. Our results show that \rev{the mixed-state nature of the gaseous plasma medium drives the output field toward a mixed state, while photon-number and phase fluctuations are amplified on different scales during the amplification process.}  
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\par Plasma filaments in air are formed through tunneling ionization driven by a strong ultrafast laser pulse \rev{and sustained by the dynamic balance between Kerr self-focusing and plasma defocusing.}~\cite{finney2018optical-filament,houard2014recent-filament, couairon2007femtosecond}. Based on this phenomenon, the $\mathrm{N}_2$ air laser has emerged as a cavity-free, narrow-band laser source originating from the coherent emission of singly ionized $\mathrm{N}_2$ molecules~\cite{yao2011high-air}, \rev{without population inversion~\cite{mysyrowicz2019lasing}. This makes the $\mathrm{N}_2^+$ air-laser system a useful platform for examining light--matter interaction in an open, plasma-based gain medium.}.  Experiments have shown that the amplified emission appears with a delay of several picoseconds with respect to the seed pulse, while the emission itself can persist for tens of picoseconds. Since the macroscopic polarization is established by the seed pulse, this behavior has been experimentally identified as superfluorescence~\cite{Liu2015superradiance,Zhang19femtosecond,Zhang19subfemto}. Although the underlying mechanism of the $\mathrm{N}_2$ air laser remains under debate~\cite{yao2018anatomy,liu2017unexpected,xu2015sub,li2020ramsey}, the amplification of a seed pulse around 391~nm is well established. In addition, other properties of the $\mathrm{N}_2$ air laser, including its orbital angular momentum and vectorial structure, have also been investigated~\cite{Mei2023OAM,gao_structured_2023}.
+
+However, theoretical studies of the air laser have so far been largely restricted to semiclassical approaches~\cite{li2020ramsey,Chen2019lasing,Yuan2013airlaser}. Such methods are adequate for describing classical or near-classical seed fields, but \rev{they are less suited for describing the evolution of the full light-field quantum state, including its phase-space distribution and quantum fluctuations.} \rev{Representative non-classical states therefore provide useful benchmark inputs for testing a quantum-state evolution method and for identifying effects that are more directly characterized within a quantum-state framework.} A fully quantum treatment, on the other hand, becomes numerically challenging in the presence of the \rev{mixed-state nature} associated with the high-temperature plasma filament~\cite{harilal2015plasma}. \rev{This difficulty makes it nontrivial to develop a practical framework capable of describing light-field quantum-state evolution in the $\mathrm{N}_2^+$ air-laser amplification process.}
+
+In this work, we propose a theoretical method to compute the output quantum state of the amplified light field. Our approach is based on the Glauber--Sudarshan $P$ representation and the positive-$P$ representation~\cite{serafini2017quantum,carmichael2007statistical}, which allows an arbitrary quantum state to be decomposed into an ensemble of coherent-state components. The evolution of each component is then treated with the dipole light--matter interaction model, while the mixed-state nature of the gain medium leads to a mixed output state throughout the amplification process. In this way, the method preserves the computational tractability of coherent-state propagation while extending the description to a broad class of non-classical input states. 
+
+Within this framework, any quantum state that admits a proper positive-$P$ representation can, in principle, be analyzed. \rev{Our work provides a practical route to tracking phase-space distributions, mixed-state evolution, and fluctuation properties during air-laser amplification. To illustrate the capabilities of the method, we calculate the amplified output states for two representative inputs: a squeezed coherent state and a Schr\"odinger cat state. We then analyze the resulting states and identify a photon-number--phase fluctuation asymmetry that is more naturally captured by the quantum-state description.} \rev{We believe that such a quantum-state evolution analysis provides a useful extension of existing semiclassical models and deepens the understanding of the air-laser amplification mechanism.}
+
+\section{Theory}
+\subsection{Air-laser system}
+A schematic illustration of the $\mathrm{N}_2$ air-laser system is shown in Fig.~\ref{fig:1}. The air-laser emission process can be described in three stages. First, neutral $\mathrm{N}_2$ molecules are ionized by a strong 800-nm pump pulse, producing $\mathrm{N}_2^+$ ions in different electronic states. Next, the same 800-nm pump pulse drives the dipole transition $X^2\Sigma_g^+ \rightarrow A^2\Pi_u$ (with dipole moment $P_A$, transition frequency $\omega_2$) as well as the two-photon absorption transition $X^2\Sigma_g^+ \rightarrow B^2\Sigma_u^+$ (with dipole moment $P_B$, transition frequency $\omega_3$). The states $|3\rangle$, $|4\rangle$ are vibrational states of $A^2\Pi_u$ with additional energy $\hbar\nu_{1,2}$. Finally, a weak 400-nm seed pulse, resonantly coupled to the dipole transition $X^2\Sigma_g^+ \rightarrow B^2\Sigma_u^+$, is amplified as it propagates through the ionized gaseous medium. \rev{According to experimental results~\cite{xu2018free}, the supercontinuum effect is negligible. Therefore, we can approximately treat the light field involved in the following interaction as monochromatic.}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig1.png}
+  \caption{Illustration of the $\mathrm{N}_2^+$ air-laser system. (a) Schematic of the $\mathrm{N}_2^+$ air-laser configuration. A strong $800\,\mathrm{nm}$ pump pulse first ionizes the $\mathrm{N}_2$ molecules, generating a plasma filament. It then interacts with the resulting $\mathrm{N}_2^+$ ions and plays the role of the pump field, analogous to that in a conventional laser system. A delayed $400\,\mathrm{nm}$ seed pulse is injected into the filament a few picoseconds later and is subsequently amplified through its interaction with the $\mathrm{N}_2^+$ gain medium. (b) Corresponding energy-level diagram. Orange arrows denote strong-field tunneling ionization processes; red solid arrows indicate dipole transitions driven by the $800\,\mathrm{nm}$ field; red dashed arrows represent two-photon absorption induced by the $800\,\mathrm{nm}$ field; and the violet arrow denotes the dipole interaction driven by the $400\,\mathrm{nm}$ seed field. The Rabi frequencies associated with the relevant couplings are labeled as $\Omega_{p}$, $\Omega_{f}$, and $\Omega_{s}$, respectively.}
+    \label{fig:1}
+\end{figure}
+
+The interaction Hamiltonian and the equations of motion for the $\mathrm{N}_2^+$ ions and light field read~\cite{li2020ramsey} 
+\begin{eqnarray}
+\label{eq:MBE1}
+ \hat{H}_0&=&\hbar \omega_2|2\rangle\langle 2|+\hbar\left(\omega_2+v_1\right)|3\rangle\langle 3|+\hbar\left(\omega_2+v_2\right)|4\rangle\langle 4|+\hbar \omega_3|5\rangle\langle 5| \,,\\
+ \hat{H}_I&=&-\frac{\hbar}{2} \Omega_p e^{-i\left(\omega_p t-k_p z\right)}(|2\rangle\langle 1|+|3\rangle\langle 1|+|4\rangle\langle 1|)\nonumber\\
+& -&\frac{\hbar}{2}\left(\Omega_f e^{-i\left(\omega_p t-k_p z\right)}+\Omega_s e^{-i\left(\omega_s t-k_s z\right)}\right)|5\rangle\langle 1|+\mathrm{H.c.},
+\end{eqnarray}
+\begin{equation}
+    \partial_t \hat{\rho}=\frac{1}{i \hbar}[\hat{H}_0+\hat{H}_I, \hat{\rho}]+\hat{T}+\mathcal{L} \rho\,,
+    \label{density_matrix}
+\end{equation}
+\rev{
+\begin{equation}
+\frac{1}{c} \partial_t E_p+\partial_z E_p=i \frac{2 \pi n}{\epsilon_0}\left(\frac{P_A}{\lambda_{21}} \rho_{21}+\frac{P_A}{\lambda_{31}} \rho_{31}+\frac{P_A}{\lambda_{41}} \rho_{41}+\frac{P_B}{\lambda_{51}} \rho_{51}\right)\,,
+\end{equation}}
+\begin{equation}
+\label{eq:MBE2}
+    \frac{1}{c} \partial_t E_s+\partial_z E_s=i \frac{2 \pi n}{\epsilon_0} \frac{P_B}{\lambda_{51}} \rho_{51} \,.
+\end{equation}
+\rev{Here, $\rho_{21}$, $\rho_{31}$, $\rho_{41}$, and $\rho_{51}$ are the off-diagonal elements of the molecular density matrix $\rho$. $\Omega_p = P_A E_p(z,t) / \hbar$ and $\Omega_s = P_B E_s(z,t) / \hbar $ denote the Rabi frequencies of the pump and seed pulses, respectively.
+ The tunneling operator $\hat{T}$ of Eq.~(\ref{density_matrix}) is
+\begin{equation}
+    \hat{T} = W_0 \rho_{00} (t) \exp[\dfrac{-2(2I_p)^{3/2}}{3E_p(t)}(\dfrac{\sqrt{m}}{e\hbar})]\sum_{i,j}F_{ij}|i\rangle\langle j|,
+\end{equation}
+where $W_0$ is the tunneling ionization rate, $F_{ij}=F_{ii}\delta_{ij}$, and $F_{ii}$ is the branching ratio for the population of the $i$th $\mathrm{N_2^+}$ state~\cite{li2020ramsey}.
+$\mathcal{L}\rho$ describes the spontaneous decay and collision processes of the excited molecule, but since the timescale of air-laser amplification is very short, we neglect this term in our simulation. We can use the Maxwell-Bloch equations to compute the evolution of the coherent-state light field, in which the field operators can be treated as $c$-numbers. For more complicated seed pulses, we adopt the coherent-state averaging method, which has been applied to similar systems~\cite{fang2023strong}.}
+
+
+
+
+\subsection{Decomposition of the light-field state}
+
+To describe the evolution of the quantum state of the light field, we introduce the Glauber--Sudarshan $P$ representation, in which the density matrix is written as
+\begin{equation}
+    \rho=\int \mathrm{d}^2\alpha \, P(\alpha) |\alpha\rangle\langle\alpha|\,.
+\end{equation}
+The expectation value of an operator $\hat{O}$ is then
+\begin{equation}
+    \langle\hat{O}\rangle=\mathrm{Tr}[\rho\hat{O}]=\int \mathrm{d}^2\alpha \, P(\alpha)\langle\alpha|\hat{O}|\alpha\rangle\,.
+\end{equation}
+Thus, the expectation value can be evaluated by treating each coherent-state component $|\alpha\rangle$ independently. If the final state obtained after air-laser amplification from an initial coherent state $|\alpha\rangle$ is denoted by $\rho_{\alpha}$, then
+\begin{equation}
+\langle\hat{O}\rangle=\int \mathrm{d}^2\alpha \, P(\alpha)\mathrm{Tr}[\rho_{\alpha}\hat{O}]\,.
+\end{equation}
+
+For states that do not admit a well-defined Glauber--Sudarshan $P$ representation, one may instead use the positive-$P$ representation~\cite{carmichael2007statistical}. This is a particular form of the generalized $P$ representation, defined by
+\begin{equation}
+\label{eq:positive_P}
+P(\alpha, \beta^*)=\frac{1}{4 \pi}|\langle\frac{\beta}{2}|\frac{\alpha}{2}\rangle|^2 Q\!\left(\frac{1}{2}(\alpha+\beta), \frac{1}{2}(\alpha^*+\beta^*)\right) \,,
+\end{equation}
+where $Q(\alpha,\alpha^*)$ is the Husimi $Q$ representation. Since the $Q$ representation is positive and bounded, the positive-$P$ representation is likewise positive and bounded for any quantum state. An arbitrary state can therefore be represented as
+\begin{equation}
+\label{eq:rho}
+\rho=\int\mathrm{d}^2\alpha\mathrm{d}^2\beta \frac{|\alpha\rangle\langle\beta|}{\langle\alpha|\beta\rangle}P(\alpha,\beta^*)\,.
+\end{equation}
+In the strong-field limit, $|\alpha|\gg1$, the off-diagonal terms become negligible\cite{fang2023strong}. In that case, one can use the one-dimensional distribution
+\begin{equation}
+    P(\alpha)=\int \mathrm{d}^2\beta \, P(\alpha,\beta^*)
+\end{equation}
+in essentially the same way as the Glauber--Sudarshan $P$ representation.
+
+We now focus on the air-laser amplification process for a coherent-state seed pulse. A formal solution for the dipole interaction between a two-level system initially in a pure state and a single-mode coherent input field was recently reported by Ref.~\cite{tzur2024generation}. Their Hamiltonian has the same structure as that of our air-laser amplification system. Building on that result, we develop a method to compute the quantum state of the output light field propagating through a mixed-state medium. As discussed in the previous subsection, the evolution of the light field in a mixed-state medium can be decomposed into several independent evolutions of the same input field propagating through pure-state components of the medium. Each of these evolutions can then be computed using the theory developed in Ref.~\cite{tzur2024generation}.
+
+For an initial coherent state $|\alpha\rangle$, after propagation through a short interval of a pure-state medium, the output coherent state of the light-field mode with frequency $\omega$ is
+\begin{equation}
+    \label{eq:amplify}
+    |\alpha'\rangle=\left|\alpha-iN\langle d_\alpha\rangle\sqrt{\frac{\omega}{2\hbar\epsilon_0V}}\right\rangle\,,
+\end{equation}
+where $N$ is the number of molecules, $V$ is the mode volume, and
+\begin{equation}
+    \langle d_\alpha\rangle=\int_{t_-}^{t_+} \mathrm{d} t\,\langle \phi_\alpha|\hat{d}|\phi_\alpha\rangle e^{i\omega t}
+\end{equation}
+is the mean transition dipole moment driven by the light-field mode of frequency $\omega$. On the basis of these results, the output quantum state of the light field can be computed through time-domain numerical simulations. \rev{When the medium is composed of mixed-state $N_2^+$ ions, our method is described in Appendix A. In this situation, the final state after evolution over a short interval is no longer a pure state. Nevertheless, it can still be computed in this way, because the mixed-state density matrix of the medium can be treated as a finite number of separated pure states with a probability distribution.}
+
+% \subsection{Light field evolution in mixed state medium}
+% As the amplification process is mainly related to only two molecular levels $|1\rangle$ and $|5\rangle$, we consider a simplified two-level system with a density matrix defined as 
+% \begin{equation}
+%     \rho=\begin{pmatrix}
+%         \rho_{11} &\rho_{15}\\
+%         \rho_{51} &\rho_{55}
+%     \end{pmatrix}\,.
+% \end{equation}
+% In our context, the density matrix is Hermitian during its evolution. Then we can write $\rho$ as
+% \begin{equation}
+%     \rho=p_1|1\rangle\langle1|+p_5|5\rangle\langle5|+(1-p_1-p_5)|\lambda\rangle\langle\lambda|\,,
+% \end{equation}
+% where $|\lambda\rangle$ is a pure state $|\lambda\rangle=a|1\rangle+b|5\rangle$. If $p_1+p_5=1$, the state is shifted to a classical distribution of state $|1\rangle$ and $|5\rangle$. Consider a light field of an arbitrary pure state $|\alpha \rangle$ interacting with this two-level system. The density operator is
+% \begin{equation}
+%     \label{eq:rho'}
+%     \rho'=p_1|\alpha,1\rangle\langle\alpha,1|+p_5|\alpha,5\rangle\langle\alpha,5|+(1-p_1-p_5)|\alpha,\lambda\rangle\langle\alpha,\lambda|\,.
+% \end{equation}
+% The evolution equation reads
+% \begin{equation}
+%     \frac{\partial \rho'}{\partial t}=\frac{1}{i\hbar}[\hat{H},\rho']\,,
+% \end{equation}
+% with $\hat{H}$ being the Hamiltonian of the interaction between the light field and two-level system.
+% Consider the evolution of this system within a small time interval $\tau_0$ with initial state $|\alpha,1\rangle$, $|\alpha,5\rangle$ and $|\alpha,\lambda\rangle$. Assume that the final states are pure states $|\alpha_1,n_1\rangle$ $|\alpha_5,n_5\rangle$ and $|\alpha_\lambda,n_\lambda\rangle$. Then we have
+% \begin{eqnarray}
+% \label{eq:evolution}
+%     |\alpha_1,n_1\rangle\langle\alpha_1,n_1|-|\alpha,1\rangle\langle\alpha,1|&=\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,1\rangle\langle\alpha,1|]\nonumber\\
+%     |\alpha_5,n_5\rangle\langle\alpha_5,n_5|-|\alpha,5\rangle\langle\alpha,5|&=\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,5\rangle\langle\alpha,5|]\\
+%     |\alpha_\lambda,n_\lambda\rangle\langle\alpha_\lambda,n_\lambda|-|\alpha,\lambda\rangle\langle\alpha,\lambda|&=\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,\lambda\rangle\langle\alpha,\lambda|]\,.\nonumber
+% \end{eqnarray}
+% From the previous equation we can instantly get that after $\tau_0$ evolution, the final state of $\rho'$ in Eq.(\ref{eq:rho'}) as
+% \begin{equation}
+%     \rho'(\tau_0)=p_1|\alpha_1,n_1\rangle\langle\alpha_1,n_1|+p_5|\alpha_5,n_5\rangle\langle\alpha_5,n_5|+(1-p_1-p_5)|\alpha_\lambda,n_\lambda\rangle\langle\alpha_\lambda,n_\lambda|
+% \end{equation}
+% by simply weighted summation of Eq.(\ref{eq:evolution}). We can conclude that if $p_{1,5}\neq0$, i.e. the medium is in mixed state, the input pure state light field will turn into a mixed state within a very small time interval, at least in the condition of linear and Hermitian Hamiltonian of interaction between the light field and two-level system.
+
+% Moreover, the scale of $\tau_0$ should be noted. We believe that the mean time of absorbing/emitting a photon during the propagation is a proper time for the lowest bound of $\tau_0$. In the air laser amplification scheme, the photon number light field is amplified by 100 or more times, so there are enough number of time interval $\tau_0$ to let the light field quantum state evolve from a pure state into a highly mixed, classical state.
+% \subsection{Light field state decomposition}
+% To deal with the evolution of the light field quantum state, we introduce the Glauber-Sudarshan P representation. The density matrix is described as
+% \begin{equation}
+%     \rho=\int \mathrm{d}^2\alpha P(\alpha) |\alpha\rangle\langle\alpha|\,.
+% \end{equation}
+% To compute the expectation value of operator $\hat{O}$, we have $\langle\hat{O}\rangle=\mathrm{Tr}[\rho\hat{O}]=\int \mathrm{d}^2\alpha P(\alpha)\langle\alpha|\hat{O}|\alpha\rangle$. Then we can compute the expectation value by treating the expectation value of each coherent state $|\alpha\rangle$ separately. For a coherent state $|\alpha\rangle$, the final state after air-laser amplification is $\rho_{\alpha}$, then the expectation is
+% \begin{equation}
+% \langle\hat{O}\rangle=\int \mathrm{d}^2\alpha P(\alpha)\mathrm{Tr}[\rho_{\alpha}\hat{O}]\,.
+% \end{equation}
+% For states that do not have a well-defined Glauber-Sudarshan P representation, a positive P representation can be applied\cite{carmichael2007statistical}. The positive P representation is a special kind of generalized P representation, defined as
+% \begin{equation}
+% \label{eq:positive_P}
+% P(\alpha, \beta^*)=\frac{1}{4 \pi}|\langle\frac{\beta}{2}|\frac
+% {\alpha}{2}\rangle|^2 Q(\frac{1}{2}(\alpha+\beta), \frac{1}{2}(\alpha^*+\beta^*)) \,,
+% \end{equation}
+% with $Q(\alpha,\alpha^*)$ being the Husimi Q representation. As Q representation is a positive and bounded distribution function, the positive-P representation also remains positive and bounded for all quantum states. We can use this representation to describe an aribtrary state:
+% \begin{equation}
+% \label{eq:rho}
+% \rho=\int\mathrm{d}^2\alpha\mathrm{d}^2\beta\frac{|\alpha\rangle\langle\beta|}{\langle\alpha|\beta\rangle}P(\alpha,\beta^*)\,,
+% \end{equation}
+% and in the strong field limit $|\alpha|\gg1$, the off-diagonal terms can be neglected. Therefore, we can use the one-dimensional distribution $P(\alpha)=\int \mathrm{d}^2\beta P(\alpha,\beta^*)$ in the same way as the Glauber-Sudarshan $P$ representation.
+
+% Now we can focus on the air-laser amplification process with a coherent state seed pulse input. A formal solution of the dipole interaction between a two-level system in pure state and a single-mode coherent state input field is reported by Tzur et al.\cite{tzur2024generation} The Hamiltonian they discussed has the same form as the Hamiltonian of our air-laser amplification system, so based on their work, we develop a method of computing quantum state of output light field propagating in mixed state medium. As we discuss in the previous subsection, the evolution of light field in mixed state medium can be divided into several respective evolution of the same light field propagating in pure state medium, then we can use the theory of Tzur\cite{tzur2024generation} to compute each evolution. The initial coherent state of light field is $|\alpha\rangle$, then after a small interval in medium of pure state $|\phi_\alpha\rangle$ we have the output coherent state of light field mode with frequency $\omega$ as
+% \begin{equation}
+%     \label{eq:amplify}
+%     |\alpha'\rangle=\left|\alpha-iN\langle d_\alpha\rangle\sqrt{\frac{\omega}{2\hbar\epsilon_0V}}\right\rangle\,,
+% \end{equation}
+% with the number of molecules $N$, volume of mode $V$, and $\langle d_\alpha\rangle=\int_{t_-}^{t_+} d t\langle \phi_\alpha|\hat{d}|\phi_\alpha\rangle e^{i  \omega t}$ being the mean dipole moment of transition driven by light field mode of frequency $\omega$. With these theories, we can compute the output quantum state of light field by time domain numerical simulation.
+
+
+
+\section{Results and Discussions}
+
+\par \rev{In this section, we use representative quantum input states to demonstrate the quantum-state evolution method in the air-laser medium. Our goal is to characterize how the phase-space distribution and fluctuation properties of the light field evolve under amplification through the $\mathrm{N}_2^+$ filament.}
+
+According to Ref.~\cite{tzur2024generation}, the central step in the quantum-process simulation is the calculation of the atomic density-matrix evolution under the Hamiltonian
+\begin{equation}
+    H_{\alpha}=H_0 - \hat{d}\cdot E_{\alpha}(t)\,,
+\end{equation}
+where $H_0$ is the atomic Hamiltonian and $E_{\alpha}(t)=\langle\alpha|\hat{E}|\alpha\rangle$. Here, $\hat{E}$ and $|\alpha\rangle$ denote the electric-field operator and the input coherent state, respectively. Within this framework, one can compute the evolution of the density matrix when a weak seed pulse is injected into the air filament, as illustrated in \autoref{fig:density}. As shown in \autoref{fig:density}(a), the pump pulse dominates the interaction over the full simulation window, while the seed pulse appears as a much weaker perturbation localized in time; this local structure is seen more clearly in the enlarged view of \autoref{fig:density}(d). Correspondingly, the diagonal density-matrix elements $\rho_{11}$ and $\rho_{55}$ in \autoref{fig:density}(b) remain nearly constant in the vicinity of the seed injection, confirming that the weak seed does not induce an appreciable population transfer between the two states. By contrast, \autoref{fig:density}(c) shows that the coherence term $\rho_{51}^{(s)}$ responds sensitively during this interval: both its real and imaginary parts evolve visibly, and its magnitude $|\rho_{51}^{(s)}|$ increases accordingly. This behavior demonstrates that the principal effect of the injected seed is not to redistribute population, but rather to build up coherence in the effective two-level system associated with the $X^2\Sigma_g^{+}$ and $B^2\Sigma_u^+$ states, thereby marking the onset of coherent light--matter interaction responsible for the subsequent amplification dynamics.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{density_matrix.png}
+   \caption{Evolution of the electric field and the density matrix of $\mathrm{N}_2$ ions during excitation by a coherent-state pump pulse and amplification of a much weaker coherent-state seed pulse. (a) Temporal profiles of the amplitudes of the pump and seed pulses over the full simulation window. (b) Time evolution of the diagonal elements $\rho_{11}$ and $\rho_{55}$ of the truncated density matrix in the vicinity of the seed-injection time. (c) Time evolution of the real part, imaginary part, and absolute value of the off-diagonal coherence term $\rho_{51}^{(s)}$ in the vicinity of the seed-injection time. (d) Enlarged view of the pump and seed pulse profiles in the vicinity of the seed-injection time.}
+    \label{fig:density}
+\end{figure}
+
+A squeezed coherent state is generated by applying the squeezing and displacement operators to the vacuum state,
+\begin{eqnarray}
+    |\alpha_0, r\rangle&=&\hat{D}(\alpha_0) \hat{S}(r) |0\rangle\nonumber\\
+    &=&e^{\alpha \hat{a}^{\dagger}-\alpha*\hat{a}}e^{r\hat{a}^{\dagger^2}-r\hat{a}^2}|0\rangle\,.
+\end{eqnarray}
+According to Eq.~(\ref{eq:positive_P}) and Eq.~(\ref{eq:rho}), the positive-$P$ representation of a squeezed coherent state is
+\begin{eqnarray}
+    \label{eq:squeeze}
+    P(\alpha)&=&\int P(\alpha, \beta^*) d^2\beta\nonumber\\
+    &=&\frac{1}{\pi \cosh^2(r)\sqrt{4-\tanh^2(r)}}\nonumber\\
+    &\times& \exp{-\dfrac{[(\alpha_r-\alpha_{r0})^2+(\alpha_i-\alpha_{i0})^2][2-\tanh^2(r)]}{4-\tanh^2(r)}}\nonumber\\
+    &\times& \exp{-\dfrac{[(\alpha_r-\alpha_{r0})^2-(\alpha_i-\alpha_{i0})^2]\tanh(r)}{4-\tanh^2(r)}}\,.
+\end{eqnarray}
+
+In Eq.~(\ref{eq:squeeze}), $\alpha_0=\alpha_{r0}+i\alpha_{i0}$ denotes the complex amplitude of the squeezed coherent state $|\alpha_0,r\rangle$. For a light field of frequency $\omega$ and mode volume $V$, the peak electric-field strength is related to the coherent-state amplitude by\cite{Scully1997}
+\begin{equation}
+    \alpha=\alpha_0 = \frac{E_{\mathrm{peak}}}{\sqrt{\dfrac{\hbar\omega}{2\epsilon_0 V}}}\,.
+\end{equation}
+The probability distributions for several squeezed coherent states are displayed in \autoref{fig:2}(a)--(c), where the squeezing parameter is chosen as $r=0$ [\autoref{fig:2}(a)], $r=0.5$ [\autoref{fig:2}(b)], and $r=1.0$ [\autoref{fig:2}(c)]. These three panels are plotted on the same scale to enable a direct comparison of the state deformation as $r$ increases. As expected, increasing $r$ progressively compresses the distribution along the $\alpha_r$ direction while broadening it in the conjugate quadrature. At the same time, the peak value of the distribution, $P(\alpha=\alpha_0)$, decreases as the squeezing becomes stronger.
+
+We then compute the amplified output states corresponding to these squeezed coherent inputs in the $\mathrm{N}_2^+$ air-laser system. The results are shown in \autoref{fig:2}(d)--(f). A pronounced amplification of the input states is observed, corresponding to an intensity gain of approximately one order of magnitude. Even larger amplification factors are expected for longer $\mathrm{N}_2^+$ ion filaments, since the effective light--matter interaction length increases.
+
+All six panels in \autoref{fig:2} are displayed on the same scale. This comparison shows that, after amplification by the $\mathrm{N}_2^+$ ions, the uncertainty of the light field becomes noticeably larger. More specifically, the increase in the uncertainty of the photon number $n$ is more significant than the increase in the phase uncertainty $\phi$. This behavior is physically reasonable, since the amplification process acts predominantly on the photon-number content of the field, while affecting the optical phase much more weakly. \rev{It is noteworthy that this fluctuation asymmetry remains present for $r=0$, where the input state is a coherent state. In the limit $|\alpha|\gg 1$, the creation and annihilation operators acting on a coherent state can be treated as $c$-numbers, so the mean-field evolution agrees with the classical-field description. However, the corresponding fluctuation asymmetry is more transparently described within the present quantum-state framework.} \rev{The characteristic squeezed structure of the input state remains visible in the amplified output, but here it mainly serves as a phase-space benchmark for the quantum-state evolution calculation.}  \rev{To quantify the fluctuation properties of the output state, we introduce the Mandel $Q_M$ parameter:
+\begin{equation}
+    Q_M = \dfrac{\langle n^2\rangle - \langle n\rangle^2}{\langle n\rangle} - 1.
+\end{equation}
+This is a useful parameter for characterizing photon-number fluctuations. Its sign indicates whether the photon-number distribution is sub-Poissonian, Poissonian, or super-Poissonian, i.e.~$Q_M<0$ corresponds to sub-Poissonian statistics, $Q_M=0$ to Poissonian statistics, and $Q_M>0$ to super-Poissonian statistics~\cite{agarwal2013quantum}. Our goal here is to quantify the output fluctuation statistics produced by the air-laser amplification process. Using the data in \autoref{fig:2}(d)--(f), we calculated the corresponding Mandel parameters $Q_M$, which are 200, 225, and 321, respectively. From \autoref{fig:2}(d) to \autoref{fig:2}(f), the probability distribution becomes increasingly dispersed along the radial direction, resulting in a larger $Q_M$. From the perspective of the photon-number distribution, the state of light field is driven towards more classical state in the amplification process.
+}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig2_new.png}
+   \caption{Probability distribution $P(\alpha)$ for the input squeezed coherent states and their corresponding amplified output states. Panels (a)--(c) show, according to Eq.~(\ref{eq:squeeze}), the positive-$P$ representations of the squeezed coherent states $|\alpha_0,r\rangle$ with $r=0$, $0.5$, and $1.0$, respectively. Panels (d)--(f) display the corresponding $P$ representations of the output states obtained after amplification for the input states shown in panels (a)--(c), respectively.}
+    \label{fig:2}
+    
+\end{figure}
+
+
+We next consider the amplification of a cat state. A cat state is a coherent superposition of two coherent states displaced in opposite directions in phase space, and can be written as
+\begin{equation}
+    |\psi_{\mathrm{cat}}\rangle=\dfrac{1}{\sqrt{2(1+\exp^{-2|\gamma|^2})}}(|\gamma\rangle+|-\gamma\rangle)\,.
+\end{equation}
+In the same manner, one can derive the positive-$P$ representation of the cat state. Assuming $\gamma$ to be real, it takes the form
+\begin{equation}
+    P(\alpha)=\dfrac{e^{-|\alpha|^2/2}}{4\cosh(\gamma^2)}[e^{\gamma^2/2}\cosh(\gamma\alpha_r)+e^{-\gamma^2/2}\cos(\gamma\alpha_i)]\,,
+\end{equation}
+where $\alpha_r$ and $\alpha_i$ are the real and imaginary parts of $\alpha$, respectively. To make the phase-space structure easier to visualize, in \autoref{fig:4} we use smaller phase-space amplitudes than those used in \autoref{fig:2}. The probability distribution of a cat state with $\gamma=10$ is shown in \autoref{fig:4}(a). As expected, the distribution displays two distinct peaks, centered at $\alpha=\pm \gamma=\pm 10$, reflecting the coherent superposition of the two opposite components. After amplification, the cat state evolves into an amplified cat-like state, shown in \autoref{fig:4}(b). The overall structure of the state remains very similar to that of the initial cat state, but with a clearly increased variance. \rev{We have also calculated the Mandel $Q_M$ parameter of the amplified cat state shown in \autoref{fig:4}(b), obtaining $Q_M=240$.}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig4_new.png}
+   \caption{Probability distributions and amplification characteristics of the cat state. (a) Positive-$P$ representation of the input cat state with $\gamma=10$. (b) Positive-$P$ representation of the corresponding amplified cat state for the same input parameter, $\gamma=10$. (c) Dependence of the peak position of the amplified cat-state distribution on the parameter $\gamma$.}
+    \label{fig:4}
+\end{figure}
+
+The numerical simulations further show that the peak position of the amplified state depends linearly on $\gamma$, as shown in \autoref{fig:4}(c). This approximately linear relation between $|\alpha|_{\mathrm{final}}$ and $\gamma$ supports our initial assumption that the seed pulse acts only as a weak perturbation on the air-laser system. Under this condition, it is justified to decompose the initial quantum state into coherent-state components and to propagate each component independently. The final amplified state can then be reconstructed from the weighted combination of these individually evolved coherent states. 
+
+Overall, the simulations indicate that the air-laser amplification process substantially increases the field amplitude and enhances fluctuations. \rev{The squeezed coherent state and cat state calculations demonstrate that the method can track how initially distinct phase-space distributions evolve into broadened, mixed output states.} \rev{The most significant result is the fluctuation asymmetry between the photon-number and phase directions. This phenomenon is observed in the simulations for both squeezed coherent states and cat states. Because a semiclassical method propagates classical field amplitudes, the quantum-state evolution analysis provides complementary information on this fluctuation asymmetry, even when the output state becomes mixed and classical in its fluctuation properties.}
+
+\rev{These results demonstrate that the proposed quantum-state evolution method provides information complementary to the amplified mean field, especially the redistribution of phase-space uncertainty and the emergence of photon-number--phase fluctuation asymmetry. This asymmetry originates from the phase-insensitive nature of the amplification process in the $\mathrm{N}_2^+$ gain medium, which amplifies both quadratures equally. For a coherent or squeezed input state with a large amplitude, the relative increase in photon-number fluctuation is more prominent than that in phase fluctuation.}
+
+
+
+
+\section{Conclusions}
+
+In conclusion, we have proposed a theoretical framework to analyze the quantum-state evolution of the seed pulse in the N$_2$ air-laser system. \rev{The method combines phase-space representations of quantum optical states with a description of the amplification dynamics in the plasma medium, making it possible to investigate representative quantum input fields in a way that complements conventional semiclassical models. As benchmark examples, we have performed numerical calculations for two paradigmatic input states: a squeezed coherent state and a Schr\"odinger cat state.}
+
+Our results show that \rev{after air-laser amplification, the output field becomes broadened and mixed as a result of the mixed-state nature of the medium. At the same time, the quantum-state evolution calculation reveals a distinctive asymmetrical feature: photon-number fluctuations are amplified much more strongly than phase fluctuations. This result remains valid when the input is a coherent state without squeezing, and this asymmetry is more naturally described by the quantum-state method because it explicitly tracks fluctuation properties beyond the mean field.}
+
+These results indicate that \rev{some aspects of the $\mathrm{N}_2$ air-laser system are more clearly characterized when conventional semiclassical dynamics are supplemented by a quantum-state description. Our work therefore provides a practical framework for studying light-field quantum-state evolution in air-laser media and suggests that phase-space methods can serve as a useful bridge between semiclassical air-laser dynamics and quantum optical descriptions of the amplified field.}
+
+\section*{Acknowledgments}
+The authors thank Fengxiao Sun for helpful discussions.
+This work was supported by the National Key R\&D Program of China (Grant No.~2023YFA1406801),the National Natural Science Foundation of China (Grants No.~12174009, 92250303, 12234002), and Beijing Natural Science Foundation (Grant No.~Z220008).
+M.~F.~C.~acknowledges support by the Quantum Science and Technology-National Science and Technology Major Project (Grant No. 2025ZD0301000),  the National Key Research and Development Program of China (Grant No. 2023YFA1407100), the Guangdong Province Science and Technology Major Project (Future functional materials under extreme conditions - 2021B0301030005) and the National Natural Science Foundation of China (Grant No. 12574092).
+\begin{revision}
+    
+
+\section{Appendix}
+\subsection{The mixed-state nature of light-field evolution in a mixed-state medium}
+
+Since the amplification process primarily involves the two molecular levels $|1\rangle$ and $|5\rangle$ in the $N_2^+$ air-laser system, we consider a simplified two-level system described by the density matrix
+\begin{equation}
+    \rho=\begin{pmatrix}
+        \rho_{11} &\rho_{15}\\
+        \rho_{51} &\rho_{55}
+    \end{pmatrix}\,.
+\end{equation}
+In our setting, $\rho$ remains Hermitian throughout the evolution. It can therefore be written as
+\begin{equation}
+\label{eq:medium}
+    \rho=p_1|1\rangle\langle1|+p_5|5\rangle\langle5|+(1-p_1-p_5)|\lambda\rangle\langle\lambda|\,,
+\end{equation}
+where $|\lambda\rangle$ is a pure state of the form $|\lambda\rangle=a|1\rangle+b|5\rangle$. $p_1$, $p_5$ are real-valued, and when $p_1+p_5=1$, the state reduces to a classical statistical mixture of $|1\rangle$ and $|5\rangle$. Let an arbitrary pure-state light field $|\alpha\rangle$ interact with this two-level system. The corresponding density operator becomes
+\begin{equation}
+    \label{eq:rho'}
+    \rho'=p_1|\alpha,1\rangle\langle\alpha,1|+p_5|\alpha,5\rangle\langle\alpha,5|+(1-p_1-p_5)|\alpha,\lambda\rangle\langle\alpha,\lambda|\,,
+\end{equation}
+and its evolution is governed by
+\begin{equation}
+    \frac{\partial \rho'}{\partial t}=\frac{1}{i\hbar}[\hat{H},\rho']\,,
+\end{equation}
+where $\hat{H}$ is the Hamiltonian describing the interaction between the light field and the two-level system.
+
+We now consider the evolution over a short time interval $\tau_0$, starting from the initial states $|\alpha,1\rangle$, $|\alpha,5\rangle$, and $|\alpha,\lambda\rangle$. Assume that after this interval the corresponding final states remain pure and are given by $|\alpha_1,n_1\rangle$, $|\alpha_5,n_5\rangle$, and $|\alpha_\lambda,n_\lambda\rangle$, respectively. Then
+\begin{eqnarray}
+\label{eq:evolution}
+    |\alpha_1,n_1\rangle\langle\alpha_1,n_1|-|\alpha,1\rangle\langle\alpha,1|&=&\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,1\rangle\langle\alpha,1|]\nonumber\\
+    |\alpha_5,n_5\rangle\langle\alpha_5,n_5|-|\alpha,5\rangle\langle\alpha,5|&=&\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,5\rangle\langle\alpha,5|]\\
+    |\alpha_\lambda,n_\lambda\rangle\langle\alpha_\lambda,n_\lambda|-|\alpha,\lambda\rangle\langle\alpha,\lambda|&=&\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,\lambda\rangle\langle\alpha,\lambda|]\,.\nonumber
+\end{eqnarray}
+It follows immediately from Eq.~(\ref{eq:evolution}) that after the interval $\tau_0$, the state in Eq.~(\ref{eq:rho'}) evolves into
+\begin{equation}
+    \label{eq:coevolution}
+    \rho'(\tau_0)=p_1|\alpha_1,n_1\rangle\langle\alpha_1,n_1|+p_5|\alpha_5,n_5\rangle\langle\alpha_5,n_5|+(1-p_1-p_5)|\alpha_\lambda,n_\lambda\rangle\langle\alpha_\lambda,n_\lambda|\,,
+\end{equation}
+simply by taking the weighted sum of the three equations in Eq.~(\ref{eq:evolution}). Therefore, if $p_{1,5}\neq0$, namely if the medium is in a mixed state, an initially pure light-field state generally evolves into a mixed state even within a very short time interval, provided that the interaction Hamiltonian between the light field and the two-level system is linear and Hermitian.
+
+Moreover, after evolving over a short time interval $\tau_0$, we can trace out the quantum state of the medium and obtain the reduced state of the light field as
+\begin{equation}
+\label{eq:reduced}
+    \rho_\mathrm{reduced}(\tau_0)=p_1|\alpha_1\rangle\langle\alpha_1|+p_5|\alpha_5\rangle\langle\alpha_5|+(1-p_1-p_5)|\alpha_\lambda\rangle\langle\alpha_\lambda|\,.
+\end{equation}
+
+Thus, the purity of this density matrix yields
+
+\begin{eqnarray}
+    P_{\mathrm{reduced}}(\tau_0)&=&Tr[\rho^2_{\mathrm{reduced}}(\tau_0)]\nonumber\\
+    &=&p_1^2+p_5^2+(1-p_1-p_5)^2+2p_1p_5|\langle\alpha_1|\alpha_5\rangle|^2\nonumber\\
+    &+&2p_1(1-p_1-p_5)|\langle\alpha_1|\alpha_\lambda\rangle|^2+2p_5(1-p_1-p_5)|\langle\alpha_5|\alpha_\lambda\rangle|^2\,.
+\end{eqnarray}
+
+Since the magnitudes of the overlaps between the three normalized states, $|\langle\alpha_1|\alpha_5\rangle|$, $|\langle\alpha_1|\alpha_\lambda\rangle|$, and $|\langle\alpha_5|\alpha_\lambda\rangle|$, are all between 0 and 1, the purity satisfies $P_{\mathrm{reduced}}<1$, so the reduced light-field state is mixed. On the basis of these results, the amplification of pure quantum states under analogous interactions, such as the process considered by Tzur et al.~\cite{tzur2024generation}, is strongly limited by the requirement of a pure-state medium.
+\iffalse
+This reduced density matrix represents a statistical mixture of three distinct states. During the next short evolution interval $\tau_0$, the light-field wavepacket propagates further and interacts with a different spatial region of the medium. Therefore, the subsequent interaction must be described using both Eq.~(\ref{eq:medium}) and the reduced light-field state in Eq.~(\ref{eq:reduced}). As a result, an input state containing the three components of Eq.~(\ref{eq:reduced}) evolves into an output light field that is a mixed state with nine contributions.
+
+By repeating this procedure over many successive intervals of duration $\tau_0$, the number of components in the mixed state increases rapidly. We therefore conclude that, after evolution over many tens of such intervals, the quantum state of the light field becomes a highly mixed state characterized by a probability distribution over a large number of components. Consequently, after the full air-laser amplification process, the output light field is expected to be a mixed quantum state with many constituent components, regardless of the specific nature of the input quantum state. This observation provides the essential foundation for the computational method developed in the following sections.
+\fi
+\subsection{Simulation details}
+Based on the simulation data reported in Ref.\cite{li2020ramsey}, we adopted the following parameters for the numerical simulations in this work.
+
+\begin{longtable}{ccc}
+    \caption{Simulation parameters used in this work.}
+    \label{tab:simulation_parameters_long}\\
+    \hline
+    Notation (unit) & Value & Explanation \\
+    \hline
+    \endfirsthead
+
+    \hline
+    Notation (unit) & Value & Explanation \\
+    \hline
+    \endhead
+
+    \(A_{p}\) (W/cm\(^2\)) & \(1.5523\times 10^{14}\) & Peak intensity of pump pulse \\
+    \(A_{s}\) (W/cm\(^2\)) & \(2.2\times 10^{8}\) & Peak intensity of seed pulse \\
+
+    \(P_A\) (C\(\cdot\)m) & \(2.21\times 10^{-30}\) & Dipole moment for the \(X^{2}\Sigma_g^+ \rightarrow A^{2}\Pi_u\) transition \\
+    \(P_B\) (C\(\cdot\)m) & \(6.41\times 10^{-30}\) & Dipole moment for the \(X^{2}\Sigma_g^+ \rightarrow B^{2}\Sigma_u^+\) transition \\
+    \(I_p\) (eV) & \(15.58\) & Internal binding energy \\
+    \(n\) (mm\(^{-3}\)) & \(6.56\times 10^{15}\) & Particle density of \(\mathrm{N_2}\) gas \\
+    \(L\) (mm) & \(0.01\) & Medium length \\
+    \(\Gamma_a\) (rad/ps) & \(1.257\times 10^{-4}\) & Decay rate of state \(A^{2}\Pi_u\) \\
+    \(\Gamma_b\) (rad/ps) & \(6.39\times 10^{-7}\) & Decay rate of state \(B^{2}\Sigma_u^+\) \\
+    \(\tau_{p}\) (fs) & \(113\) & Peak time of pump pulse\\
+    \(\tau_{s}\) (fs) & \(213\) & Peak time of seed pulse 1 (Fig. 4) \\
+    \(\tau_{sp}\) (fs) & \(100\) & Delay time \(\tau_{s}-\tau_{p}\) (Figs. 4 and 5) \\
+    \(\lambda_p\) (nm) & \(800\) & Central wavelength of pump pulses \\
+    \(\lambda_s\) (nm) & \(400\) & Central wavelength of seed pulses \\
+    \(\lambda_{21}\) (nm) & \(1109\) & Wavelength of transition \(|1\rangle \rightarrow |2\rangle\) \\
+    \(\lambda_{31}\) (nm) & \(919\) & Wavelength of transition \(|1\rangle \rightarrow |3\rangle\) \\
+    \(\lambda_{41}\) (nm) & \(786.5\) & Wavelength of transition \(|1\rangle \rightarrow |4\rangle\) \\
+    \(\lambda_{51}\) (nm) & \(391\) & Wavelength of transition \(|1\rangle \rightarrow |5\rangle\) \\
+    \(\omega_p\) (rad/s) & \(2.36\times 10^{15}\) & Angular frequency of pump laser \\
+    \(\omega_s\) (rad/s) & \(4.71\times 10^{15}\) & Angular frequency of seed laser \\
+    \(\Delta_2\) (rad/s) & \(6.67\times 10^{14}\) & Detuning \(\omega_p-2\pi c/\lambda_{21}\) \\
+    \(\Delta_3\) (rad/s) & \(3.05\times 10^{14}\) & Detuning \(\omega_p-2\pi c/\lambda_{31}\) \\
+    \(\Delta_4\) (rad/s) & \(-4.04\times 10^{13}\) & Detuning \(\omega_p-2\pi c/\lambda_{41}\) \\
+    \(\Delta_5^{p}\) (rad/s) & \(-2.46\times 10^{15}\) & Detuning \(\omega_p-2\pi c/\lambda_{51}\) \\
+    \(\Delta_5^{s}\) (rad/s) & \(-1.08\times 10^{14}\) & Detuning \(\omega_s-2\pi c/\lambda_{51}\) \\
+    \(\tau\) (fs) & \(20\) & Pulse duration of laser pulse \\
+    \(W_0\) (Hz) & \(3.13431\times 10^{20}\) & Tunneling ionization rate \\
+    \(\omega_2\) (rad/s) & \(1.7\times 10^{15}\) & \(|1\rangle \rightarrow |2\rangle\) transition angular frequency \\
+    \(\omega_3\) (rad/s) & \(4.82\times 10^{15}\) & \(|1\rangle \rightarrow |5\rangle\) transition angular frequency \\
+    \(v_1\) (rad/s) & \(3.51\times 10^{14}\) & \(|2\rangle \rightarrow |3\rangle\) transition angular frequency \\
+    \(v_2\) (rad/s) & \(6.97\times 10^{14}\) & \(|2\rangle \rightarrow |4\rangle\) transition angular frequency \\
+    \hline
+\end{longtable}
+
+
+
+\end{revision}
+\bibliographystyle{apsrev4-2}
+\bibliography{manuscript}
+\end{document}

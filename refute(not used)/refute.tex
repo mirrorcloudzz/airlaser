@@ -1,0 +1,114 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Report of critical question in air laser system}
+\author{}
+
+\begin{document}
+\maketitle
+\section{Light field evolution in mixed state medium}
+Consider a two-level system with density matrix
+\begin{equation}
+    \rho=\begin{pmatrix}
+        \rho_{11} &\rho_{12}\\
+        \rho_{21} &\rho_{22}
+    \end{pmatrix}\,.
+\end{equation}
+In our context, the density matrix is Hermitian during its evolution. Then the density matrix can be written as 
+\begin{equation}
+    \rho=p_1|1\rangle\langle1|+p_2|2\rangle\langle2|+(1-p_1-p_2)|\lambda\rangle\langle\lambda|\,,
+\end{equation}
+with pure state $|\lambda\rangle=a|1\rangle+b|2\rangle$. If $p_1+p_2=1$, the state is shifted to a classical distribution of state $|1\rangle$ and $|2\rangle$. Consider a light field of an arbitrary pure state $|\alpha \rangle$ interacting with this two-level system. The density operator is
+\begin{equation}
+    \label{eq:rho'}
+    \rho'=p_1|\alpha,1\rangle\langle\alpha,1|+p_2|\alpha,2\rangle\langle\alpha,2|+(1-p_1-p_2)|\alpha,\lambda\rangle\langle\alpha,\lambda|\,.
+\end{equation}
+The evolution equation reads
+\begin{equation}
+    \frac{\partial \rho'}{\partial t}=\frac{1}{i\hbar}[\hat{H},\rho']\,,
+\end{equation}
+with $\hat{H}$ being the Hamiltonian of the interaction between the light field and two-level system.
+Consider the evolution of this system within a small time interval $\tau_0$ with initial state $|\alpha,1\rangle$, $|\alpha,2\rangle$ and $|\alpha,\lambda\rangle$. Assume that the final states are pure states $|\alpha_1,n_1\rangle$ $|\alpha_2,n_2\rangle$ and $|\alpha_\lambda,n_\lambda\rangle$. Then we have
+\begin{eqnarray}
+\label{eq:evolution}
+    |\alpha_1,n_1\rangle\langle\alpha_1,n_1|-|\alpha,1\rangle\langle\alpha,1|&=\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,1\rangle\langle\alpha,1|]\nonumber\\
+    |\alpha_2,n_2\rangle\langle\alpha_2,n_2|-|\alpha,2\rangle\langle\alpha,2|&=\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,2\rangle\langle\alpha,2|]\\
+    |\alpha_\lambda,n_\lambda\rangle\langle\alpha_\lambda,n_\lambda|-|\alpha,\lambda\rangle\langle\alpha,\lambda|&=\frac{\tau_0}{i\hbar}[\hat{H},|\alpha,\lambda\rangle\langle\alpha,\lambda|]\,.\nonumber
+\end{eqnarray}
+From the previous equation we can instantly get that after $\tau_0$ evolution, the final state of $\rho'$ in Eq.(\ref{eq:rho'}) as
+\begin{equation}
+    \rho'(\tau_0)=p_1|\alpha_1,n_1\rangle\langle\alpha_1,n_1|+p_2|\alpha_2,n_2\rangle\langle\alpha_2,n_2|+(1-p_1-p_2)|\alpha_\lambda,n_\lambda\rangle\langle\alpha_\lambda,n_\lambda|
+\end{equation}
+by simply weighted summation of Eq.(\ref{eq:evolution}). We can conclude that if $p_{1,2}\neq0$, i.e. the medium is in mixed state, the input pure state light field will turn into a mixed state within a very small time interval, at least in the condition of linear and Hermitian Hamiltonian of interaction between the light field and two-level system.
+
+Moreover, we can discuss the scale of $\tau_0$. We believe that the characteristic time of absorbing/emitting a photon during the propagation is a proper time for the lowest bound of $\tau_0$. In the air laser amplification scheme, the photon number light field is amplified by 100 or more times, so there are enough number of time interval $\tau_0$ to let the light field quantum state evolve from a pure state into a highly mixed, classical state.
+\section{Coherent state light field evolution in pure state medium}
+Consider a dipole interaction system between light field and two-level system, with Hamiltonian
+\begin{eqnarray}
+H_0&=&\hbar\omega\hat{a}^\dagger\hat{a}+E_2|2\rangle\langle 2|
+\\
+H_1&=&\hbar g\left(\hat{a}|2\rangle\langle 1|+\hat{a}^{\dagger}|1\rangle\langle 2|\right)\,.
+\end{eqnarray}
+The initial state reads
+\begin{equation}
+    |\psi(t=0)\rangle=|\alpha,2\rangle\,.
+\end{equation}
+
+In the interaction picture, we have
+\begin{equation}
+    V=\hbar g(e^{i\gamma t}\hat{a}|2\rangle\langle1|+e^{-i\gamma t}\hat{a}^\dagger|1\rangle\langle2|)\,,
+\end{equation}
+with $\gamma=\omega-E_2/\hbar$, and it should be noted that during free propagation, the coherent state evolve as $|\alpha(t=\tau\rangle=|\alpha e^{i\omega\tau}\rangle$ in Schrodinger picture.
+
+After a evolution of small time interval $\tau_0$, the final state is
+\begin{eqnarray}
+    |\psi(t=\tau_0)\rangle=(1-\frac{i\tau_0}{\hbar}V)|\alpha,2\rangle=|\alpha,2\rangle-i\tau_0g\hat{a}^\dagger|\alpha,1\rangle\nonumber\\
+    =|\alpha,2\rangle-ig\tau_0(\alpha^*|\alpha,1\rangle-\hat{D}_\alpha|1_\mathrm{fock},1\rangle)\,,
+\end{eqnarray}
+with $\hat{D}_\alpha$ being the Weyl operator. Then we have
+\begin{eqnarray}
+    \hat{a}|\psi(t=\tau_0)\rangle=\alpha|\alpha,2\rangle-ig\tau_0|\alpha|^2|\alpha,1\rangle-ig\tau_0\hat{D}_\alpha(\hat{a}+\alpha)|1_\mathrm{fock},1\rangle\nonumber\\
+    =\alpha(|\alpha,2\rangle-ig\tau_0\hat{D}_\alpha|1_\mathrm{fock},1\rangle)-\frac{(|\alpha|^2+1)}{\alpha^*}ig\tau_0\alpha^*|\alpha,1\rangle\,.
+\end{eqnarray}
+So after the evolution within $\tau_0$, the reduced light field state can be approximately written as
+\begin{eqnarray}
+    e^{-i H \tau_0 / \hbar}|\psi(t=0)\rangle=x_1|\xi\rangle+x_2|\eta\rangle\\
+    \hat{a}e^{-i H \tau_0 / \hbar}|\psi(t=0)\rangle=\alpha x_1|\xi\rangle+\frac{|\alpha|^2+1}{\alpha^*}x_2|\eta\rangle
+\end{eqnarray}\,,
+so the amplification process is from state $|\xi\rangle$ to $|\eta\rangle$, i.e. from coherent state $|\alpha\rangle$ to coherent state $|\frac{|\alpha|^2+1}{\alpha^*}\rangle$, amplifying the amplitude and not changing the phase.
+\iffalse
+Consider the evolution of this state within the time interval of $\tau_0$, the final state is
+\begin{eqnarray}
+&&e^{-i H \tau_0 / \hbar}|\psi(t=0)\rangle=(1-i H \tau_0 / \hbar)|\psi(t=0)\rangle\nonumber\\
+&=&|\alpha, 2\rangle-\frac{i \tau_0}{\hbar}\left[\hbar\omega\hat{a}^\dagger\hat{a}+E_2|2\rangle\langle 2|+ g \cdot\left(\hat{a}|2\rangle\langle 1|+\hat{a}^{\dagger} |1\rangle\langle 2|\right)\right]|\alpha, 2\rangle\nonumber\\
+&=&|\alpha,2\rangle-\frac{i\tau_0}{\hbar}[\hbar\omega\alpha\hat{a}^\dagger|\alpha,2\rangle+g\hat{a}^{\dagger}|\alpha,1\rangle+E_2|\alpha,2\rangle]\nonumber\\
+&=&(1-\frac{i\tau_0E_2}{\hbar})|\alpha,2\rangle-\frac{i \tau_0}{\hbar}\hbar\omega\alpha(\alpha^*|\alpha,2\rangle+\hat{D}_\alpha|1_\mathrm{fock},2\rangle)-\frac{i \tau_0}{\hbar}g(\alpha^*|\alpha,1\rangle+\hat{D}_\alpha|1_\mathrm{fock},1\rangle)
+\end{eqnarray}
+with $\hat{D}_\alpha$ being the Weyl operator. Note the last term $\hat{D}_\alpha|\alpha,1\rangle$, we can find that
+\begin{equation}
+    \label{eq:operator}\hat{a}\hat{D}_\alpha|1_{\mathrm{fock}},1\rangle=\hat{D}_\alpha(\hat{a}+\alpha)|1_{\mathrm{fock}},1\rangle=\alpha\hat{D}_\alpha|1_{\mathrm{fock}},1\rangle+\hat{D}_\alpha|0,1\rangle=\alpha\hat{D}_\alpha|1_{\mathrm{fock}},1\rangle+|\alpha,1\rangle\,.
+\end{equation}
+
+So this state $\hat{D}_\alpha|\alpha,1\rangle$ is not a coherent state, since it is not eigenstate of annihilation operator. Then the light field part of $e^{-i H \tau_0 / \hbar}|\psi(t=0)\rangle$ is not coherent state. In a conclusion, even the medium is in pure state, the input coherent state light field can not stay in a coherent state after a small time interval $\tau_0$.
+
+From Eq.(\ref{eq:operator}), we can find that
+\begin{eqnarray}
+    &&\hat{a}e^{-i H \tau_0 / \hbar}|\psi(t=0)\rangle\nonumber\\
+    &=&\alpha\{|\alpha,2\rangle-\frac{i\tau_0}{\hbar}[E_2|\alpha,2\rangle+\hbar\omega\alpha\hat{D}_\alpha|1_\mathrm{fock},2\rangle+g\hat{D}_\alpha|1_\mathrm{fock},1\rangle]\}\nonumber\\
+    &&-\frac{(|\alpha|^2+1)}{\alpha^*}[\frac{i\tau_0}{\hbar}(\hbar\omega\alpha\alpha^*|\alpha,2\rangle+g\alpha^*|\alpha,1\rangle)]
+\end{eqnarray}
+\fi
+\end{document}

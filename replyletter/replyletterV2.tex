@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\response}[1]{%
+  \vspace{0.5em}
+  \noindent\textbf{Response:} #1
+}
+
+\newcommand{\revision}[1]{%
+  \vspace{0.5em}
+  \noindent\textcolor{blue}{\textbf{Revision made:} #1}
+}
+
+\begin{document}
+
+\begin{center}
+{\Large \textbf{Response to the Referees}}\\[1em]
+Manuscript Title: \textit{Light field evolution in $\mathrm{N}_2^+$ air-laser
+    system}\\
+Manuscript ID: AR12706\\
+Authors: Xiaolong Dong, Zhou Liang, Zhongchen Xin, et al.
+\end{center}
+
+\vspace{1em}
+
+Dear Editors and Referees,
+
+We thank the referees for their careful reading of our manuscript and for their constructive comments. We have revised the manuscript accordingly and provide below a point-by-point response to all comments. For clarity, the referees’ comments are reproduced in italics, followed by our responses.
+
+We hope that the revised manuscript is now suitable for publication in Physical Review A.
+
+Sincerely yours,
+
+\vspace{3em}
+
+Xiaolong Dong (on behalf of all the authors)
+
+\section*{Additional Changes}
+
+In addition to the changes made in response to the referees' comments, we have corrected several typographical errors and improved the wording in several places. Besides, to emphasize our idea of proposing a method to compute the evolution of light field in the $\mathrm{N}_2^+$ air-laser system, we have modified the title as ‘Light field evolution in $\mathrm{N}_2^+$ air-laser system’.
+These changes do not affect the results or conclusions of the manuscript.
+
+
+\newpage
+
+\section*{Response to Referee A}
+
+\subsection*{Comment A1}
+
+\textit{
+Is description in Sec. 2A relevant to the rest of the paper? What is the role of the states $|2\rangle$, $|3\rangle$, $|4\rangle$ in the further process? They seem to be not used in any sections except for their introduction in Sec. 2A. The panels (a) and (d) in Fig. 2 suppose that pumping and lasing are separated in time. The rest of the manuscript is written in such a way that one may start from $t = 200\mathrm{fs}$ with any desired density matrix (Eq. (5)).
+}
+
+\response{
+We thank the referee for this helpful comment. Here we would like to explain the role of the states $|2\rangle$, $|3\rangle$, and $|4\rangle$. In the pumping process, the dipole transition $X^2\Sigma_g^+ \rightarrow A^2\Pi_u$ competes with the two-photon absorption transition $X^2\Sigma_g^+ \rightarrow B^2\Sigma_u^+$. In addition, interactions through these transition channels lead to a variation in the pump pulse, but this variation is very small, so we did not display it in the original version. In conclusion, we need to consider these states in the calculation of the density matrix before injection of the seed pulse, although they do not play an important role in the amplification of the seed pulse.
+}
+
+\revision{
+Changes have been made to the equations in Sec.~II A to clarify that we use the full Hamiltonian and Maxwell--Bloch equations, including the states $|2\rangle$, $|3\rangle$, and $|4\rangle$.   
+}
+
+\subsection*{Comment A2}
+
+\textit{
+Figure 2(c) implies that $\rho_{15}$ is zero at the start of the seed-matter interaction. Therefore, the state $|\lambda\rangle$ introduced after Eq. (6) should be zero. Then $p_1 + p_5 = 0$ throughout Sec. 2B, and there is no need for this notation.
+}
+
+\response{
+We thank the referee for this comment. We intended to discuss this type of system in a general form, so the probability amplitude on $|\lambda\rangle$ of the density matrix is not necessarily zero. However, we agree that presenting this discussion in Sec.~II B was not the best way to convey our overall idea, since several comments shows that this part causes confusion for the referees. So we have moved it to Appendix A and revised it.
+}
+
+\revision{
+The discussion of light-field evolution in a mixed-state medium has been rephrased and moved to Appendix A.
+}
+
+\subsection*{Comment A3}
+
+\textit{ The main problem of the manuscript is that it is not clear what is the final form of the evolution equations. Equation (18) describes one step in time for ONE pure state $|\alpha\rangle$, whereas the whole light state is a mixture (Eq. (11)), in which the number of contributions grows exponentially (as described in paragraph just after Eq. (11)).}
+
+\textit{I cannot understand how decomposition (6) can ever be useful. It replaces four real-valued coefficients ($\rho_{11}$, $\rho_{55}$, $\mathrm{Re} \rho_{15}$, $\mathrm{Im} \rho_{15}$) with six real-valued ones ($p_1$, $p_2$, $\mathrm{Re} a$, $\mathrm{Im} a$, $\mathrm{Re} b$, $\mathrm{Im} b$). The states $|1\rangle$, $|5\rangle$, $|\lambda\rangle$ anyway evolve into $|n_1\rangle$, $|n_5\rangle$, $|n_\lambda\rangle$.}
+
+\textit{There probably exists the more appropriate way to formulate the idea "if the medium is in a mixed state, an initially pure light-field state generally evolves into a mixed state even within a very short time interval."}
+
+\response{
+We thank the referee for this helpful comment. In our work, the light field is described by the Glauber-Sudarshan P representation: 
+\begin{equation}
+    \rho_{\mathrm{light}} = \int d^2 \alpha P(\alpha)|\alpha\rangle \langle \alpha |
+\end{equation}
+Thus, the evolution of the light field can also be interpreted as the evolution of the distribution $P(\alpha)$. 
+We think the better way to formulate the idea "if the medium is in a mixed state, an initially pure light-field state generally evolves into a mixed state even within a very short time interval." is to compute the purity of the final state. So we display this in the Appendix A.
+\iffalse
+Moreover, we agree that our previous formulation of the idea that "if the medium is in a mixed state, an initially pure light-field state generally evolves into a mixed state even within a very short time interval" was not sufficiently clear. We have now moved this part to Appendix A.
+\fi
+}
+
+\revision{
+The discussion of light-field evolution in a mixed-state medium has been rephrased and moved to Appendix A, and we add the computation of purity here.
+}
+
+\subsection*{Comment A4}
+
+\textit{
+The Rabi frequencies in Eq. (2) are not written explicitly. How exactly can we obtain the seed pulse Rabi frequency as the function of $P(\alpha)$? In Eq. (4) $\lambda_{51}$, $n$, $P_B$ in Eq. (4) are not introduced. $|\phi_\alpha\rangle$ in Eq. (19) is not introduced.
+}
+
+\response{
+We thank the referee for this helpful comment. The Rabi frequencies $\Omega_p$ and $\Omega_s$ are the Rabi frequencies of the pump and seed pulses, respectively. The pump drives the transition $X^2\Sigma_g^+ \rightarrow A^2\Pi_u$, with dipole moment $P_A = 2.21\times 10^{-30} \mathrm{C\cdot m}$. Therefore, the Rabi frequency of the pump pulse can be written as
+\begin{equation}
+    \Omega_p = P_A E_p(z,t) / \hbar,
+\end{equation}
+where $E_p$ is the electric-field amplitude of the pump pulse at a given time and position. Similarly, the seed pulse drives the transition $X^2\Sigma_g^+ \rightarrow B^2\Sigma_u$, with dipole moment $P_B = 6.41\times 10^{-30} \mathrm{C\cdot m} $. Therefore, the Rabi frequency of the seed pulse can be written as
+\begin{equation}
+    \Omega_s = P_B E_s(z,t) / \hbar,
+\end{equation}
+where $E_s$ is the electric-field amplitude of the seed pulse at a given time and position. 
+}
+
+\revision{
+The Rabi frequencies are written explicitly in the description after Eqs.~(2)--(5).
+}
+
+\subsection*{Comment A5}
+
+\textit{
+The ``material'' parameters for simulations are not present, e.g. plasma geometry and density, dipole transition coefficients. These parameters are not too important for the theoretical framework, but it is important to understand, e.g., the length required for a factor of 10 magnification of the seed pulse.
+}
+
+\response{
+We thank the referee for this helpful comment. We have now added the "material" parameters used in the simulations to Appendix B.
+}
+
+\revision{The "material" parameters used in the simulations have been added to Appendix B.
+}
+
+\subsection*{Comment A6}
+
+\textit{
+With a quantum description of the light field, the spontaneous emission should be permitted. Does the proposed framework allows to introduce the spontaneous emission? Is it possible to describe the behavior of this system without the injected seed pulse?
+}
+
+\response{
+We thank the referee for this helpful comment. Here, the decay rates of the transitions $A^2\Pi_u \rightarrow X^2\Sigma_g^+$ and $B^2\Sigma_u^+ \rightarrow X^2\Sigma_g^+$ are $\Gamma_A = 1.257 \times 10^{-4}$ and $\Gamma_B = 6.39\times 10^{-7}$, respectively. Therefore, the characteristic time of spontaneous decay is at least $10^5$ times longer than the picosecond time scale considered in this work. We therefore consider the contribution of spontaneous emission to be negligible. As for self-seeded lasing, it has been observed experimentally\cite{gao_structured_2023}. A full quantum description of self-seeded lasing would require additional treatment and is left for future work.
+}
+
+
+\subsection*{Comment A7}
+
+\textit{
+The air filament is not a good example for such theoretical framework. In the filament, the supercontinuum, which spans from 800 nm to 400 nm and beyond, appears within the pump pulse time. So, the 400 nm radiation will be present at $t = 100$--$150\,\mathrm{fs}$ already in Fig. 2(a). The spectral intensity of the supercontinuum is high enough to absolutely overwhelm the squeezed states of the seed light with $|\alpha|^2 =$ millions photons. The experimental testbed for the proposed framework should be based on solid-state amplifiers, not laser-induced plasma in gases.
+}
+
+\response{We thank the referee for this helpful comment. According to the amplified spectrum in the experimental results of Xu et al.~\cite{xu2018free}, the supercontinuum effect is not significant in the $\mathrm{N}_2^+$ air-laser system pumped by an 800-nm laser. Therefore, we consider our quantum-state evolution framework to remain valid for this experimentally relevant $\mathrm{N}_2^+$ air-laser setting.
+}
+
+\revision{An explanation and citation concerning the supercontinuum effect have been added. 
+}
+
+\newpage
+
+\section*{Response to Referee B}
+
+\subsection*{Comment B1}
+
+\textit{
+The manuscript is rather concise. I think that the motivation of the study was not clearly articulated. What are the benefits of using air plasma filament as an amplifier? Why would one need to transmit a squeezed coherent state or a cat state via an air plasma filament? These points should be clearly addressed in the manuscript to make it more readable.
+}
+
+\response{We thank the referee for this helpful comment. We agree that the motivation of the study was not sufficiently articulated in the original manuscript. In the revised manuscript, we have clarified that the main purpose of this work is to develop a quantum-state evolution method for the $\mathrm{N}_2^+$ air-laser system. Existing theoretical descriptions of this system are mainly semiclassical and are well suited for describing the evolution of classical field amplitudes. The present phase-space-based framework complements these approaches by more naturally characterizing the phase-space distribution, mixed-state evolution, and fluctuation properties of the amplified light field. We use squeezed coherent states and cat states as representative benchmark inputs because their phase-space structures and quantum fluctuations provide clear tests of the method, rather than treating them primarily as target signals for free-space transmission. The revised manuscript now emphasizes that the key information obtained from our approach is the evolution of the light-field quantum state, especially the photon-number--phase fluctuation asymmetry that is more transparently described within a quantum-state framework.
+}
+
+\revision{We have revised the Introduction to clarify that the main motivation of this work is to develop a quantum-state evolution method for the $\mathrm{N}_2^+$ air-laser system and to demonstrate information that is more naturally described within a quantum-state framework.
+}
+
+\subsection*{Comment B2}
+
+\textit{
+The main statements and conclusions of the manuscript may look contradictory. In the last paragraph of Sec. IIB, the authors conclude that ``the output light field is expected to be a mixed quantum state with many constituent components, regardless of the specific nature of the input quantum state.'' On the other hand, the authors state, for example, in the Conclusions section that ``... thermal noise mainly manifests itself through an overall broadening of the phase-space distribution and an increase in the total fluctuations of the output state, which tends to wash out, but not completely destroy, the nonclassical features.'' Additionally, it is unclear which specific nonclassical features are considered and how nonclassicality is quantified. The manuscript does not seem to provide any quantitative measures of nonclassicality for evaluation and analysis. I believe a rigorous quantitative analysis is necessary to confirm whether the output state exhibits nonclassical features.
+}
+
+\response{We thank the referee for this helpful comment. We have introduced the Mandel $Q_M$ parameter to characterize the photon-number fluctuation statistics of the amplified states. This helps clarify that the output states become super-Poissonian and more classical in their photon-number statistics. At the same time, the quantum-state evolution method provides complementary information on the photon-number--phase fluctuation asymmetry, which is more naturally characterized within a quantum-state description than within a semiclassical field-amplitude calculation alone.
+}
+
+\revision{
+We have revised the relevant statements to avoid confusion and introduced the Mandel $Q_M$ parameter to characterize the photon-number fluctuation statistics of the amplified states.
+}
+
+\subsection*{Comment B3}
+
+\textit{
+The authors describe the interaction between a pulse and an individual two-level atom, neglecting interactions between ions. However, they do not justify this simplified approach. Why can interactions, such as dipole-dipole interactions between ions, be neglected? What are the criteria for using the single-emitter approximation? A plasma filament is composed of multiple ions that interact not only with the light field but also with each other. In an ensemble of emitters, dipole-dipole interactions can significantly alter the response to incident light. For example, collective effects like subradiance or superradiance can emerge.
+}
+
+\response{
+We thank the referee for this helpful comment. Our model is based on the Maxwell--Bloch equations, which describe the interaction between the optical field and the nitrogen molecular ions. Our model is not restricted to a strictly single-emitter picture. As pointed out by Haake et al. ~\cite{PhysRevA.20.2047}, the Maxwell--Bloch equations are capable of describing cooperative emission phenomena such as superfluorescence in one-dimensional systems when the emitter density is sufficiently high. In the present work, we do not explicitly include microscopic dipole--dipole interactions between individual ions. Instead, their collective response is incorporated through the macroscopic polarization. Since our objective is to investigate light-field quantum-state evolution and fluctuation properties rather than the microscopic origin of cooperative effects, the Maxwell--Bloch formalism provides an appropriate description. }
+
+\revision{
+We have clarified this point in Sec. II A in the revised manuscript.
+}
+
+\subsection*{Comment B4}
+
+\textit{
+There is only a brief comment on the meaning of $T$ and $L$ appearing in Eq. (4); however, the explicit expressions were not provided. Moreover, these terms do not appear in the master equation in Eq. (8). Why were they omitted? Does the temperature of the medium enter $L$? The authors discuss the effect of thermal noise, but it is unclear how temperature is incorporated into their model.
+}
+
+\response{
+We thank the referee for this helpful comment. We apologize for the lack of clarity in our notation. In our model, the term $T$ describes the preparation of the nitrogen molecular-ion ensemble through tunneling ionization, whereas $L\rho$ denotes spontaneous decay. The explicit form of the tunneling operator $\hat{T}$ is
+\begin{equation}
+    \hat{T} = W_0 \rho_{00} (t) \exp[\dfrac{-2(2I_p)^{3/2}}{3E_p(t)}(\dfrac{\sqrt{m}}{e\hbar})]\sum_{i,j}F_{ij}|i\rangle\langle j|,
+\end{equation}
+where $W_0$ is the tunneling ionization rate. In our calculation, $W_0$ is chosen such that
+$\int_{-\infty}^{\infty} T_{00}(t)\,dt = 0.9$, corresponding to an ionization probability of $10\%$ for the neutral nitrogen molecules. Here $F_{ij}=F_{ii}\delta_{ij}$, where $F_{ii}$ is the branching ratio for the population of the $i$th $\mathrm{N_2^+}$ state, and $\delta_{ij}$ is the Kronecker delta.
+Since the characteristic time of spontaneous decay is on the $\mathrm{\mu s}$ scale, whereas the time scale of our model is $\mathrm{ps}$, the contribution of spontaneous decay is negligible on the time scale of the present model. Therefore, $L\rho$ was omitted from the numerical simulations.
+
+Moreover, Eq.~(8) of the revised manuscript is used only to present our idea that "if the medium is in a mixed state, an initially pure light-field state generally evolves into a mixed state even within a very short time interval." The actual numerical calculations are based on Eqs.~(2)--(4), together with the above ionization-preparation term $T$. Since $L\rho$ is neglected under the present time-scale approximation, the temperature of the medium does not enter through $L$.
+
+We also agree with the referee that our previous use of the term "thermal noise" was misleading. The main purpose of our work is to show how quantum states of light evolve after interacting with the mixed state of nitrogen molecular ions, rather than to describe thermal noise. We have deleted the expressions involving "thermal noise" from our revised manuscript.
+}
+
+\revision{
+We have added the explicit expression of $\hat{T}$ to the revised manuscript and revised the relevant wording.
+}
+
+\subsection*{Comment B5}
+
+\textit{
+What is the atomic Hamiltonian $H_A$ in Eq. (20)? Does it equal $H_0 + H_I$ from Eqs. (1) and (2), or is it something different?
+}
+
+\response{
+We thank the referee for this helpful comment. The atomic Hamiltonian $H_A$ in Eq. (20) denotes the free atomic Hamiltonian, i.e., it is the same as $H_0$ defined in Eq. (1). It does not include the atom--field interaction Hamiltonian $H_I$ given in Eq. (2).
+
+}
+
+\revision{
+We have revised the notation in Eq. (20) and the surrounding text by replacing $H_A$ with $H_0$.
+}\vspace{1em}
+
+
+\bibliography{manuscript}
+\bibliographystyle{unsrt}
+\end{document}

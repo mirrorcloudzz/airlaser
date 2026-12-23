@@ -1,0 +1,299 @@
+%\documentclass{article}
+\documentclass[%
+ preprint,
+ pra,
+superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+ %prl,
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+% \usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+% \usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% % Useful packages
+% \usepackage{amsmath}
+% \usepackage{graphicx}
+% \usepackage{xcolor}
+
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\usepackage{color}
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{siunitx}
+\usepackage{upgreek}
+\usepackage{braket}
+\usepackage{bm}% bold math
+%\usepackage{hyperref}% add hypertext capabilities
+%\usepackage[mathlines]{lineno}% Enable numbering of text and display math
+%\linenumbers\relax % Commence numbering lines
+
+
+\usepackage{subfigure}
+
+\usepackage{xspace}
+\usepackage[textsize=footnotesize]{todonotes}
+\newcommand{\zlnote}[1]{\todo[color=brown!40]{ZL: #1}}%
+\newcommand{\zlinline}[1]{\todo[inline,color=brown!40]{ZL: #1}}%
+
+\begin{document}
+
+% \affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+% \affiliation{Collaborative Innovation Center of Extreme Optics, Shanxi University, Taiyuan, Shanxi 030006, China}
+\affiliation{School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+\affiliation{School of Materials Science and Intelligent Engineering, Nanjing University, Suzhou 215163, China}
+%\affiliation{Shishan Laboratory, Nanjing University, Suzhou, Jiangsu 215163, China}
+
+\affiliation{School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+
+\title{Amplification of non-classical light field via an $\mathrm{N}_2^+$ air-laser system}
+\author{Xiaolong Dong}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+\affiliation{University of W\"urzburg, Institute of Theoretical Physics and Astrophysics, Am Hubland, 97074, W\"urzburg, Germany}
+
+\author{Zhou Liang}
+\affiliation{School of Engineering and Applied Sciences, Harvard University, 19 Oxford Street, Cambridge, MA, USA}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+
+
+\author{Adriana P\'alffy}
+\affiliation{University of W\"urzburg, Institute of Theoretical Physics and Astrophysics, Am Hubland, 97074, W\"urzburg, Germany}
+
+\author{Zhongchen Xin}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+
+\author{Ming Zhang}
+\affiliation{Key Laboratory for Laser Plasmas (Ministry of Education) and School of Physics and Astronomy, Collaborative Innovation Center for IFSA (CICIFSA), Shanghai Jiao Tong University, Shanghai 200240, China.}
+
+% \author{Gaoxing Song}
+% \affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+
+% \author{Chen Zhang}
+% \affiliation{Department of Physics, Oxford University, Oxford OX1 3PU, United Kingdom}
+
+\author{Zan Nie}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+
+\author{Marcelo F. Ciappina}
+\email{marcelo.ciappina@gtiit.edu.cn}
+\affiliation{Department of Physics, Guangdong Technion - Israel Institute of Technology, 241 Daxue Road, Shantou, Guangdong, 515063, China}
+\affiliation{Technion -- Israel Institute of Technology, Haifa, 32000, Israel}
+\affiliation{Guangdong Provincial Key Laboratory of Materials and Technologies for Energy Conversion, Guangdong Technion - Israel Institute of Technology, 241 Daxue Road, Shantou, Guangdong, 515063, China}
+
+\author{Haitan Xu}
+\email{haitanxu@nju.edu.cn}
+\affiliation{School of Materials Science and Intelligent Engineering, Nanjing University, Suzhou 215163, China}
+\affiliation{Shishan Laboratory, Nanjing University, Suzhou, Jiangsu 215163, China}
+
+\author{Zheng Li}
+\email{zhengli@wit.edu.cn}
+\affiliation{School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+\affiliation{State Key Laboratory for Mesoscopic Physics and Collaborative Innovation Center of Quantum Matter, School of Physics, Peking University, Beijing 100871, China}
+
+
+\author{Peixiang Lu}
+\affiliation{Wuhan National Laboratory for Optoelectronics and School of Physics, Huazhong University of Science and Technology, Wuhan 430074, China.}
+\affiliation{School of Science and Hubei Key Laboratory of Optical Information and Pattern Recognition, Wuhan Institute of Technology, Wuhan 430205, China.}
+
+
+\begin{abstract}
+
+N$_2^+$ air lasing is a cavity-free superfluorescent emission induced by a strong ultrafast laser pulse. Within a semiclassical framework for light–matter interaction, we develop a theoretical method to compute the evolution of quantum states during the amplification process in $\mathrm{N}_2^+$ air lasing. The method decomposes complex quantum states into coherent-state components using the Glauber–Sudarshan $P$ representation and explicitly incorporates thermal noise in the medium. Using this approach, we investigate the amplification dynamics of two important nonclassical light states: the squeezed coherent state and the cat state. Our results show that, although thermal noise arises from the high temperature of the plasma filament, the main features of the input quantum state can still be partially preserved. 
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\par Plasma filaments in air are formed through tunneling ionization driven by a strong ultrafast laser pulse\cite{finney2018optical-filament,houard2014recent-filament}. Based on this phenomenon, the $\mathrm{N}_2$ air laser has emerged as a cavity-free, narrow-band laser source originating from the coherent emission of singly ionized $\mathrm{N}_2$ molecules\cite{yao2011high-air}. This system has attracted considerable attention because of its potential applications in remote sensing. Experiments have shown that the amplified emission appears with a delay of several picoseconds with respect to the seed pulse, while the emission itself can persist for tens of picoseconds. Since the macroscopic polarization is established by the seed pulse, this behavior has been experimentally identified as superfluorescence\cite{Liu2015superradiance,Zhang19femtosecond,Zhang19subfemto}. Although the underlying mechanism of the $\mathrm{N}_2$ air laser remains under debate\cite{yao2018anatomy,liu2017unexpected,xu2015sub,li2020ramsey}, the amplification of a seed pulse around 391,nm is well established. In addition, other properties of the $\mathrm{N}_2$ air laser, including its orbital angular momentum and vectorial structure, have also been investigated\cite{Mei2023OAM,gao_structured_2023}.
+
+However, theoretical studies of the air laser have so far been largely restricted to semiclassical approaches~\cite{li2020ramsey,Chen2019lasing,Yuan2013airlaser}. Such methods are adequate for describing classical or near-classical seed fields, but they are not well suited for input states with genuinely quantum features with no classical counterpart. A fully quantum treatment, on the other hand, becomes numerically challenging in the presence of the strong thermal noise associated with the high-temperature plasma filament~\cite{harilal2015plasma}. This difficulty makes it nontrivial to develop a practical framework capable of describing the evolution of nonclassical light in the $\mathrm{N}_2^+$ air-laser amplification process.
+
+In this work, we propose a theoretical method to compute the output quantum state of the amplified light field. Our approach is based on the Glauber--Sudarshan $P$ representation and the positive-$P$ representation~\cite{serafini2017quantum,carmichael2007statistical}, which allow an arbitrary quantum state to be decomposed into an ensemble of coherent-state components. The evolution of each component is then treated within the light--matter interaction model, while the effect of thermal noise in the gain medium is incorporated explicitly throughout the amplification process. In this way, the method preserves the computational tractability of coherent-state propagation while extending the description to a broad class of nonclassical input states.
+
+Within this framework, any quantum state that admits a proper positive-$P$ representation can, in principle, be analyzed. This provides a practical route to studying how nonclassical properties are modified, degraded, or partially preserved during air-laser amplification. To illustrate the capabilities of the method and to explore possible distinctive features of nonclassical seeding, we calculate the amplified output states for two representative inputs: a squeezed coherent state and a Schrödinger cat state. We then analyze the properties of the resulting states and discuss to what extent their initial quantum signatures survive after propagation through the noisy plasma medium.
+
+\section{Theory}
+
+A schematic illustration of the $\mathrm{N}_2$ air-laser system is shown in Fig.~\ref{fig:1}. The air-laser emission process can be described in three stages. First, neutral $\mathrm{N}_2$ molecules are ionized by a strong 800-nm pump pulse, producing $\mathrm{N}_2^+$ ions in different electronic states. Next, the same 800-nm pump pulse drives the dipole transition $X^2\Sigma_g^+ \rightarrow A^2\Pi_u$ as well as the two-photon absorption transition $X^2\Sigma_g^+ \rightarrow B^2\Sigma_u^+$. Finally, a weak 400-nm seed pulse, resonantly coupled to the dipole transition $X^2\Sigma_g^+ \rightarrow B^2\Sigma_u^+$, is amplified as it propagates through the ionized gaseous medium.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig1.png}
+    \caption{Illustration of the $\mathrm{N}_2^+$ air-laser system.(a)The scheme of $\mathrm{N}_2^+$ air-laser. The strong $800\mathrm{nm}$ pump pulse first ionizes the $\mathrm{N}_2$ molecule, forming a plasma filamentation, then interacts with the $\mathrm{N}_2^+$ ion, acting like a pump field in an ordinary laser system. The $400\mathrm{nm}$ seed pulse is then pumped into the filamentation after few picoseconds, and  amplified by its interaction with the $\mathrm{N}_2^+$ medium. (b) The energy level scheme. Orange arrows: strong-field tunneling ionization processes; red solid arrows: dipole interaction coupled with the $800\mathrm{nm}$ light field; red dashed arrows: biphoton absorption induced by the $800\mathrm{nm}$ light field; violet arrow: dipole interaction coupled with the $400\mathrm{nm}$ light field. The Rabi frequencies between $\mathrm{N}_2^+$ levels and light fields are labeled as $\Omega_{p}$,$\Omega_{f}$,$\Omega_{s}$, respectively.}
+    \label{fig:1}
+\end{figure}
+
+The $\mathrm{N}_2^+$ air-laser system is modeled through the bare Hamiltonian $\hat{H}_0$, the interaction Hamiltonian $\hat{H}_I$, and the density-matrix equation of motion as follows
+\begin{eqnarray}
+\hat{H}_0&=&\hbar \omega_2|2\rangle\langle 2|+\hbar\left(\omega_2+v_1\right)|3\rangle\langle 3|+\hbar\left(\omega_2+v_2\right)|4\rangle\langle 4|+\hbar \omega_3|5\rangle\langle 5|,\\
+\hat{H}_I&=&-\frac{\hbar}{2} \Omega_p e^{-i\left(\omega_p t-k_p z\right)}(|2\rangle\langle 1|+|3\rangle\langle 1|+|4\rangle\langle 1|)\nonumber\\
+& -&\frac{\hbar}{2}\left(\Omega_f e^{-i\left(\omega_p t-k_p z\right)}+\Omega_s e^{-i\left(\omega_s t-k_s z\right)}\right)|5\rangle\langle 1|+H . c .,
+\end{eqnarray}
+\begin{equation}
+\partial_t \hat{\rho}=\frac{1}{i \hbar}[\hat{H}_0+\hat{H}_I, \hat{\rho}]+\hat{T}+\mathcal{L} \rho.
+\end{equation}
+The Hamiltonian $\hat{H}_0$ specifies the bare energies of the relevant ionic states, with $|2\rangle$, $|3\rangle$, and $|4\rangle$ denoting excited sublevels split by $v_1$ and $v_2$, and $|5\rangle$ an additional excited level at energy $\hbar\omega_3$. The interaction Hamiltonian $\hat{H}_I$ describes the coupling of these states to the optical fields: the pump pulse couples $|1\rangle$ to $|2\rangle$, $|3\rangle$, and $|4\rangle$ through the Rabi frequency $\Omega_p$, while the transition $|1\rangle \leftrightarrow |5\rangle$ is driven by both the pump-related field $\Omega_f$ and the seed field $\Omega_s$. The equation of motion for the density matrix then combines coherent evolution under $\hat{H}_0+\hat{H}_I$ with incoherent transfer processes, represented by $\hat{T}$, and dissipative effects described by the Lindblad term $\mathcal{L}\rho$. This formalism captures both the microscopic level dynamics of the ions and the driven amplification of the light field in the plasma medium.
+
+%The interaction Hamiltonian and the motion equations of the $\mathrm{N}_2^+$ ions and light field reads\cite{li2020ramsey} 
+%\begin{eqnarray}
+% \hat{H}_0&=&\hbar \omega_2|2\rangle\langle 2|+\hbar\left(\omega_2+v_1\right)|3\rangle\langle 3|+\hbar\left(\omega_2+v_2\right)|4\rangle\langle 4|+\hbar \omega_3|5\rangle\langle 5| \,,\\
+% \hat{H}_I&=&-\frac{\hbar}{2} \Omega_p e^{-i\left(\omega_p t-k_p z\right)}(|2\rangle\langle 1|+|3\rangle\langle 1|+|4\rangle\langle 1|)\nonumber\\
+%& -&\frac{\hbar}{2}\left(\Omega_f e^{-i\left(\omega_p t-k_p z\right)}+\Omega_s e^{-%i\left(\omega_s t-k_s z\right)}\right)|5\rangle\langle 1|+H . c .,
+%\end{eqnarray}
+%\begin{equation}
+%    \partial_t \hat{\rho}=\frac{1}{i \hbar}[\hat{H}_0+\hat{H}_I, \hat{\rho}]+\hat{T}+\mathcal{L} \rho\,,
+%\end{equation}
+%\begin{equation}
+%    \frac{1}{c} \partial_t E_s+\partial_z E_s=i \frac{2 \pi n}{\epsilon_0} \frac{P_B}{\lambda_{51}} \rho_{51} \,.
+%\end{equation}
+%with $\hat{T}$ characterizing the tunneling ionization process, and $\mathcal{L}$ characterizing the damping process. We can apply this semi-classical method to a coherent state light field, in which the field operators can be treated as c-numbers. For more complicated seed pulses, we adopt the coherent state averaging method, which has been applied to similar systems\cite{fang2023strong}.%T的形式需要明确写出
+
+To deal with the evolution of the light-field quantum state, we introduce the Glauber-Sudarshan $P$ representation. Here, the density matrix is described as
+\begin{equation}
+    \rho=\int \mathrm{d}^2\alpha P(\alpha) |\alpha\rangle\langle\alpha|\,.
+\end{equation}
+To compute the expectation value of an operator $\hat{O}$, we have $\langle\hat{O}\rangle=\mathrm{Tr}[\rho\hat{O}]=\int \mathrm{d}^2\alpha P(\alpha)\langle\alpha|\hat{O}|\alpha\rangle$. The expectation value can therefore be computed by considering the contribution of each coherent-state component $|\alpha\rangle$ separately. Denoting by $\rho_{\alpha}$ the final state resulting from air-laser amplification of the initial coherent state $|\alpha\rangle$, the expectation value reads
+\begin{equation}
+\langle\hat{O}\rangle=\int \mathrm{d}^2\alpha P(\alpha)\mathrm{Tr}[\rho_{\alpha}\hat{O}]\,.
+\end{equation}
+For quantum states that do not admit a well-defined Glauber--Sudarshan $P$ representation, one may instead employ the positive-$P$ representation~\cite{carmichael2007statistical}. The positive-$P$ representation is a particular form of generalized $P$ representation, defined as
+\begin{equation}
+\label{eq:positive_P}
+P(\alpha, \beta^*)=\frac{1}{4 \pi}|\langle\frac{\beta}{2}|\frac
+{\alpha}{2}\rangle|^2 Q(\frac{1}{2}(\alpha+\beta), \frac{1}{2}(\alpha^*+\beta^*)) \,,
+\end{equation}
+with $Q(\alpha,\alpha^*)$ being the Husimi $Q$ representation. As the $Q$ representation is a positive and bounded distribution function, the positive-$P$ representation also remains positive and bounded for all quantum states. We can use this representation to describe an arbitrary quantum state:
+\begin{equation}
+\label{eq:rho}
+\rho=\int\mathrm{d}^2\alpha\mathrm{d}^2\beta\frac{|\alpha\rangle\langle\beta|}{\langle\alpha|\beta\rangle}P(\alpha,\beta^*)\,,
+\end{equation}
+and, in the strong field limit where $|\alpha|\gg1$, the off-diagonal terms can be neglected. Therefore, the one-dimensional distribution $P(\alpha)=\int \mathrm{d}^2\beta P(\alpha,\beta^*)$ can be used in an analogous way to the Glauber--Sudarshan $P$ representation.
+
+We now consider the air-laser amplification process with a coherent-state seed input. Tzur \textit{et al.}\cite{tzur2024generation} reported a formal solution for the dipole interaction between a two-level system and a single-mode coherent input field. Because the Hamiltonian analyzed in their work has the same structure as that of our air-laser amplification model, the corresponding result can be extended to the present case. In particular, in the absence of thermal noise, the amplified output state remains coherent.
+
+Since the temperature inside the plasma filament can exceed \(10^4\,\mathrm{K}\)~\cite{harilal2015plasma}, thermal noise must be taken into account in the evolution of the light field. In the presence of coupling to a thermal environment, the field dynamics can be described in phase space by the Fokker--Planck equation~\cite{carmichael2013statistical}
+\begin{equation}
+\frac{\partial P}{\partial t}=\left[\left(\frac{\gamma}{2}+i \omega_0\right) \frac{\partial}{\partial \alpha} \alpha+\left(\frac{\gamma}{2}-i \omega_0\right) \frac{\partial}{\partial \alpha^*} \alpha^*+\gamma \bar{n} \frac{\partial^2}{\partial \alpha \partial \alpha^*}\right] P \,,
+\end{equation}
+where \(\bar{n}\) is the mean photon number of the thermal equilibrium state and \(\gamma\) characterizes the coupling strength between the field and the thermal reservoir. The first two terms describe damping together with free phase rotation at frequency \(\omega_0\), while the last term accounts for diffusion induced by thermal fluctuations.
+
+For an initial coherent state \(|\alpha_0\rangle\), the solution of this equation becomes
+\begin{equation}
+\label{eq:thermal}
+P\left(\alpha, \alpha^*, t \right)=\frac{1}{\pi \bar{n}\left(1-e^{-\gamma t}\right)} \exp \left[-\frac{\left|\alpha-\alpha_0 e^{-(\gamma / 2) t} e^{-i \omega_0 t}\right|^2}{\bar{n}\left(1-e^{-\gamma t}\right)}\right] \,.
+\end{equation}
+This expression shows that thermal noise transforms the initially sharp coherent-state distribution into a Gaussian distribution in phase space, centered at the damped and phase-rotated amplitude \(\alpha_0 e^{-(\gamma/2)t}e^{-i\omega_0 t}\), with a width determined by the thermal occupation \(\bar n\).
+
+In our air-laser model, if the input field is a coherent state, the final amplified state is therefore expected to remain Gaussian in phase space, as in Eq.~(\ref{eq:thermal}), although its center and width are modified by amplification, dissipation, and thermal fluctuations.
+
+
+%Since the temperature in the plasma filament is over $10^4\mathrm{K}$\cite{harilal2015plasma}, the thermal noise in the filament should be considered. The motion equation of light field with thermal noises can be described by the Fokker-Planck equation\cite{carmichael2013statistical}
+%\begin{equation}
+%\frac{\partial P}{\partial t}=\left[\left(\frac{\gamma}{2}+i \omega_0\right) \frac{\partial}{\partial \alpha} \alpha+\left(\frac{\gamma}{2}-i \omega_0\right) \frac{\partial}{\partial \alpha^*} \alpha^*+\gamma \bar{n} \frac{\partial^2}{\partial \alpha \partial \alpha^*}\right] P \,,
+%\end{equation}
+%with mean photon number of equilibrium state $\overline{n}$ and coupling factor $\gamma$. The solution of a coherent state light field $|\alpha_0\rangle$ with thermal noises is
+%\begin{equation}
+%\label{eq:thermal}
+%P\left(\alpha, \alpha^*, t \right)=\frac{1}{\pi \bar{n}\left(1-e^{-\gamma t}\right)} \exp \left[-\frac{\left|\alpha-\alpha_0 e^{-(\gamma / 2) t} e^{-i \omega_0 t}\right|^2}{\bar{n}\left(1-e^{-\gamma t}\right)}\right] \,.
+%\end{equation}
+%In the model of our system, when the quantum state of the input field is a coherent state, the final state should have a Gaussian form like Eq.(\ref{eq:thermal}).
+
+\section{Results and Discussions}
+\par In this section, we numerically compute the properties of non-classical light before and after amplification. A squeezed coherent state can be generated by squeezing and displacing the vacuum
+\begin{eqnarray}
+    |\alpha_0, r\rangle&=&\hat{D}(\alpha_0) \hat{S}(r) |0\rangle\nonumber\\
+    &=&e^{\alpha \hat{a}^{\dagger}-\alpha*\hat{a}}e^{r\hat{a}^{\dagger^2}-r\hat{a}^2}|0\rangle
+\end{eqnarray}
+\par According to Eq.(\ref{eq:positive_P}) and Eq.(\ref{eq:rho}), the positive P representation of a squeezed coherent state is%要把双参数P表示写出来
+\begin{eqnarray}
+    \label{eq:squeeze}
+    P(\alpha)&=&\int P(\alpha, \beta^*) d^2\beta\nonumber\\
+    &=&\frac{1}{\pi \cosh^2(r)\sqrt{4-\tanh^2(r)}}\nonumber\\
+    &\times& \exp{-\dfrac{[(\alpha_r-\alpha_{r0})^2+(\alpha_i-\alpha_{i0})^2][2-\tanh^2(r)]}{4-\tanh^2(r)}}\nonumber\\
+    &\times& \exp{-\dfrac{[(\alpha_r-\alpha_{r0})^2-(\alpha_i-\alpha_{i0})^2]\tanh(r)}{4-\tanh^2(r)}}\,.
+\end{eqnarray}
+
+In Eq.(\ref{eq:squeeze}), $\alpha_0=\alpha_{r0}+i\alpha_{i0}$ is the complex amplitude of a given squeezed coherent state $|\alpha_0,r\rangle $. The probability distributions of various squeezed coherent states are illustrated in \autoref{fig:2}(a)-(c), where the peak electric field strength is taken as $\alpha=20+20i$, and the parameter $r$ is taken as 0(\autoref{fig:2}(a)), 0.5(\autoref{fig:2}(b)), and 1.0(\autoref{fig:2}(c)). \autoref{fig:2}(a)-(c) are drawn on the same scale. When the parameter $r$ increases, the probability distribution tends to be more "squeezed" on the $\alpha_r$ axis. And the peak of probability distribution $P(\alpha_0=20+20i)$ gets smaller with larger $r$. Moreover, we can also compute the output state of the squeezed coherent states after amplification in the $\mathrm{N}_2^+$ air-laser system. In \autoref{fig:2}(d)-(f), we could observe the considerable amplification on the input squeezed coherent states, which indicates a 70 times electric field amplification .
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig2_new.png}
+    \caption{Probability distribution of the squeezed coherent states. (a)-(c) The probability distributions of squeezed coherent states $|\alpha_0=20+20i, \ r=0\rangle$, $|\alpha_0=20+20i,\ r=0.5\rangle$, and $|\alpha_0=20+20i,\  r=1.0\rangle$, respectively. (d)-(f) The probability distribution of the output states of $|\alpha_0=20+20i, \ r=0\rangle$, $|\alpha_0=20+20i,\ r=0.5\rangle$, and $|\alpha_0=20+20i,\  r=1.0\rangle$, respectively, simulated at $T=10000\mathrm{K}$.}
+    \label{fig:2}
+    
+\end{figure}
+
+\par According to Eq.(\ref{eq:thermal}), we can illustrate the positive-P distribution and Q of the amplified light field by \autoref{fig:2}(c). We have fixed $\gamma$ at $8\times 10^{13}$ in all of our simulation results , which could be achieved in experiment through tuning the coupling between the light-matter system and the environment. The probability distribution remains squeezed after amplification. Therefore, the influence of amplification on the degree of squeezing deserves a deeper look. To better interpret the results, we use squeezing ratio S and total fluctuation R to characterize the output state.
+\begin{equation}
+    S=(\Delta \hat{x})^2/(\Delta \hat{p})^2,\ R=\sqrt{(\Delta \hat{x})^2 (\Delta \hat{p})^2}\,,
+\end{equation}
+where $x$ and $p$ are the quadrature operators defined as $\hat{x}=(\hat{a}+\hat{a^{\dagger}})/\sqrt{2}$ and $\hat{x}=(\hat{a}-\hat{a^{\dagger}})/\sqrt{2}$, and $(\Delta \hat{A})^2(A=x,p)$ is the variance of operator $\hat{A}$. Then, one can investigate how the squeezing parameter changes when $r$ increases. As shown in \autoref{fig:3}(a), one can observe that the squeezing parameter slightly decreases after the amplification process. We can also consider the change in $R=\sqrt{(\Delta \hat{x})^2 (\Delta \hat{p})^2}$, as illustrated in \autoref{fig:3}(b): the relative uncertainty of amplified squeezed state $R(r)/R(r=0)$ increases with $r$. Moreover, when the temperature increases, the squeezing parameter should decrease under the damping caused by the environment, which is illustrated by \autoref{fig:3}(c).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig3.png}
+    \caption{Squeezing parameters of the laser output field as a function of $r$ and environment temperature T. (a) $S$ as a function of $r$, with T fixed at $10000\mathrm{K}$. (b) Relative uncertainty $R(r)/R(r=0)$ as a function of r under $T=10000\mathrm{K}$ (c) $S$ as a function of T, with $r=1$.}
+    \label{fig:3}
+\end{figure}
+Next, we will turn to the cat state to show that our system can amplify and maintain the non-classical properties for various states. A cat state consists of two coherent state displaced by opposite displacement operators, expressed as
+\begin{equation}
+    |\psi_{cat}\rangle=\dfrac{1}{\sqrt{2(1+\exp^{-2|\gamma|^2})}}(|\gamma\rangle+|-\gamma\rangle).
+\end{equation}
+Similarly, we could derive the positive-P representation of the cat state, assuming $\gamma$ to be real
+\begin{equation}
+    P(\alpha)=\dfrac{e^{-|\alpha|^2/2}}{4\cosh(\gamma^2)}[e^{\gamma^2/2}\cosh(\gamma\alpha_r)+e^{-\gamma^2/2}\cos(\gamma\alpha_i)],
+\end{equation}
+where $\alpha_r$ and $\alpha_i$ represents the real and imaginary part of $\alpha$. The probability distributions of cat states with $\gamma=5$ and $\gamma=20$ are shown in \autoref{fig:4}(a) and (b), respectively. We could see that there are two peaks in the probability distribution, located at $\alpha=\pm \gamma=\pm 5$(for \autoref{fig:4}(a)), and $\alpha=\pm \gamma=\pm 20$(for \autoref{fig:4}(b)). After amplification, the cat state evolves into a thermalized amplified cat state, shown in \autoref{fig:4}(c)(with input cat state $\gamma=20$). The amplified state is very similar to the initial cat state in its shape, but with a larger variance. For $\gamma=20$, the amplified state's peak is located at $\alpha=\pm 1417.93$. In \autoref{fig:4}(c), we quantitatively consider the probability peaks $|\alpha|_{final}$ of the amplified state of cat states with different $\gamma$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig4_new.png}
+    \caption{The probability distribution and properties of the cat state. (a) Positive-P representation of a cat state with $\gamma=5$. (b) Positive-P representation of a cat state with $\gamma=20$. (c) Positive-P representation of an amplified cat state (input cat state: $\gamma=20$) under $T=10000\mathrm{K}$. (d)The dependence of the probability peak of the amplified cat state on $\gamma$. }
+    \label{fig:4}
+\end{figure}
+
+The simulation results show that the peak of the amplified state has a linear relation with $\gamma$. This linear relationship of $|\alpha|_{final}$ and $\gamma$ justifies our initial assumption, that the seed pulse only acts as a small perturbation on the air-laser system, and that it is reasonable to decompose the initial state into different coherent states and compute their evolution separately.
+
+
+
+\section{Conclusion}
+
+In conclusion, we have proposed a theoretical framework to analyze the quantum-state evolution of the seed pulse in the N$_2$ air-laser system. The method combines phase-space representations of quantum optical states with a description of the amplification dynamics in the plasma medium, making it possible to investigate nonclassical seed fields beyond the scope of conventional semiclassical models. As representative examples, we have performed numerical calculations for two paradigmatic input states: a squeezed coherent state and a Schrödinger cat state.
+
+Our results show that, although thermal noise accumulates and is further enhanced during propagation in the hot plasma filament, key signatures of the input quantum state can still survive in the amplified output. In particular, the output field retains traces of the squeezing properties of the initial squeezed coherent state, as well as the characteristic bimodal structure associated with the cat state. At the same time, thermal noise mainly manifests itself through an overall broadening of the phase-space distribution and an increase in the total fluctuations of the output state, which tends to wash out, but not completely destroy, the nonclassical features.
+
+These results indicate that the N$_2$ air-laser system may preserve partial information about the quantum character of the seed field even in the presence of strong thermal noise. Our work therefore provides a practical framework for studying quantum-state amplification in air-laser media and suggests that nonclassical optical states could remain observable, at least to some extent, after propagation through a plasma-based gain system.
+
+
+%In conclusion, we propose a model to analyze the state evolution of the seed pulse in the $\mathrm{N}_2$ air-laser system theoretically, and give a numerical computation on the squeezed coherent state input field and the cat state input field as an example. The results show that although the influence of thermal noise is amplified during the propagation, the character of input quantum state is also shown in the output state, such as the squeezing effect in the squeezed coherent state,and the opposite distribution of cat state. The influence of thermal noise is mostly shown in the total fluctuation of output states. 
+
+\section*{Acknowledgments}
+The authors thank Fengxiao Sun for helpful discussions.
+This work was supported by the National Key R\&D Program of China (Grant No.~2023YFA1406801),the National Natural Science Foundation of China (Grants No.~12174009, 92250303, 12234002), and Beijing Natural Science Foundation (Grant No.~Z220008).
+M.~F.~C.~acknowledges support by the National Key Research and Development Program of China (Grant No.~2023YFA1407100), Guangdong Province Science and Technology Major Project (Future functional materials under extreme conditions - 2021B0301030005), the Guangdong Natural Science Foundation (General Program project No. 2023A1515010871) and the National Natural Science Foundation of China (Grant No. 12574092).
+
+
+\bibliographystyle{unsrt}
+\bibliography{manuscript}
+\end{document}
