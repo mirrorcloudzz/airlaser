@@ -139,8 +139,8 @@ def make_fig2_medium(params: N2PlusParams) -> float:
     ax.plot(t_fs, w_noA, "#1f77b4", ls="--", lw=1.8, label=r"No $A^2\Pi_u$ coupling ($P_A=0$)")
     ax.axhline(0.0, color="k", lw=0.75, alpha=0.55)
     ax.axvline(tau_s_fs, color="0.35", ls=":", lw=1.1)
-    ax.text(207, 0.0056, r"$w=+0.0043$ (gain)", fontsize=7.5, color="#b2182b", fontweight="bold", ha="right")
-    ax.text(207, -0.0298, r"$w=-0.0328$ (loss)", fontsize=7.5, color="#1f77b4", ha="right")
+    ax.text(207, 0.0056, r"$w=+0.00431$ (gain)", fontsize=7.5, color="#b2182b", fontweight="bold", ha="right")
+    ax.text(207, -0.0298, r"$w=-0.03283$ (loss)", fontsize=7.5, color="#1f77b4", ha="right")
     ax.set_xlim(0, 260)
     ax.set_ylim(-0.0365, 0.0095)
     ax.set_xlabel("Time (fs)")
@@ -158,7 +158,7 @@ def make_fig2_medium(params: N2PlusParams) -> float:
     ax.axhline(0.0, color="k", lw=0.75, alpha=0.55)
     ax.axvline(1.0, color="0.45", ls=":", lw=1.0)
     ax.set_ylim(-0.285, 0.065)
-    ax.set_xlabel(r"Relative pump intensity $I_p / I_{p,0}$")
+    ax.set_xlabel(r"Relative pump intensity $A_p / A_{p,0}$")
     ax.set_ylabel(r"Prepared inversion $w(\tau_s)$")
     ax.set_title(r"(c) Prepared inversion vs. pump intensity")
     ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.5)
@@ -173,7 +173,7 @@ def make_fig2_medium(params: N2PlusParams) -> float:
     ax.plot([1.0], [med_full.n_sp], marker="*", color="k", ms=9.5, zorder=5,
             label=rf"Nominal ($n_{{\mathrm{{sp}}}}={med_full.n_sp:.2f}$)")
     ax.text(0.89, 2.15, "Partial-inversion\nexcess noise", fontsize=7.5, color="#9e1c20", ha="center")
-    ax.set_xlabel(r"Relative pump intensity $I_p / I_{p,0}$")
+    ax.set_xlabel(r"Relative pump intensity $A_p / A_{p,0}$")
     ax.set_ylabel(r"Excess noise factor $n_{\mathrm{sp}}$")
     ax.set_ylim(0.55, 5.85)
     ax.set_title(r"(d) Pump control of excess noise factor $n_{\mathrm{sp}}$")
@@ -235,16 +235,16 @@ def make_fig3_squeezed(n_sp_air: float, G_nominal: float) -> None:
     _, V_pia = gaussian_squeezed_moments(a0, 1.0, ch_pia_e)
     _, V_air = gaussian_squeezed_moments(a0, 1.0, ch_air_e)
     _draw_cov_ellipse(ax, 0.25 * np.eye(2), "0.45", ls=":", lw=1.3, label="SQL")
-    _draw_cov_ellipse(ax, V_in, "#1f77b4", ls="-", lw=1.8, label=r"Input ($r=1$)")
+    _draw_cov_ellipse(ax, V_in, "#1f77b4", ls="-", lw=1.8, label=r"Input ($r=1.0$)")
     _draw_cov_ellipse(ax, V_pia, "#2ca02c", ls="--", lw=1.8, label=r"PIA ($G=1.5$)")
     _draw_cov_ellipse(ax, V_air, "#d62728", ls="-", lw=2.0, label=r"$\mathrm{N}_2^+$ ($G=1.5$)")
-    ax.set_xlim(-2.25, 2.75)
-    ax.set_ylim(-2.15, 3.25)
+    ax.set_xlim(-2.35, 3.05)
+    ax.set_ylim(-2.20, 3.55)
     ax.set_aspect("equal")
-    ax.set_xlabel(r"$\Delta\alpha_r = \mathrm{Re}(\alpha-\bar{\alpha})$")
-    ax.set_ylabel(r"$\Delta\alpha_i = \mathrm{Im}(\alpha-\bar{\alpha})$")
-    ax.set_title(r"(a) Wigner $1\sigma$ ellipses ($\phi_{\mathrm{rot}}=-0.25$)")
-    ax.legend(loc="upper right", fontsize=6.9, frameon=True, framealpha=0.92,
+    ax.set_xlabel(r"$\Delta x = \mathrm{Re}(\alpha-\bar{\alpha})$")
+    ax.set_ylabel(r"$\Delta p = \mathrm{Im}(\alpha-\bar{\alpha})$")
+    ax.set_title(r"(a) Wigner $1\sigma$ ellipses ($\phi_{\mathrm{rot}}=-0.25\,\mathrm{rad}$)")
+    ax.legend(loc="upper right", fontsize=6.8, frameon=True, framealpha=0.94,
               handlelength=1.6, labelspacing=0.2, borderpad=0.28)
     ax.grid(True)
 
@@ -286,11 +286,11 @@ def make_fig3_squeezed(n_sp_air: float, G_nominal: float) -> None:
         # (e) Operational phase vs relative photon-number uncertainty (r=0)
         if r_val == 0.0:
             axes[1, 1].plot(G_grid, np.array(rn_a) * 1e4, color="#d62728", lw=1.9,
-                            label=r"$\Delta n/\langle n\rangle$ ($\mathrm{N}_2^+$)")
+                            label=r"$\Delta\hat{n}/\langle\hat{n}\rangle$ ($\mathrm{N}_2^+$)")
             axes[1, 1].plot(G_grid, np.array(dp_a) * 1e4, color="#1f77b4", lw=1.9,
                             label=r"$\Delta\phi_H$ ($\mathrm{N}_2^+$)")
             axes[1, 1].plot(G_grid, np.array(rn_p) * 1e4, color="#d62728", ls="--", lw=1.45,
-                            label=r"$\Delta n/\langle n\rangle$ (PIA)")
+                            label=r"$\Delta\hat{n}/\langle\hat{n}\rangle$ (PIA)")
             axes[1, 1].plot(G_grid, np.array(dp_p) * 1e4, color="#1f77b4", ls="--", lw=1.45,
                             label=r"$\Delta\phi_H$ (PIA, const.)")
 
@@ -320,7 +320,7 @@ def make_fig3_squeezed(n_sp_air: float, G_nominal: float) -> None:
     ax.set_xlim(1.0, 2.4)
     ax.set_ylim(-12.5, 9.5)
     ax.set_xlabel("Intensity gain $G$")
-    ax.set_ylabel("Min. squeezing (dB)")
+    ax.set_ylabel("Quadrature squeezing (dB)")
     ax.set_title(r"(c) Squeezing vs. Caves 3-dB limit")
     ax.grid(True)
 
@@ -343,7 +343,7 @@ def make_fig3_squeezed(n_sp_air: float, G_nominal: float) -> None:
     ax.set_ylim(2.1, 13.6)
     ax.set_xlabel("Intensity gain $G$")
     ax.set_ylabel(r"Uncertainty ($\times 10^{-4}$)")
-    ax.set_title(r"(e) $\Delta n/\langle n\rangle$ vs. $\Delta\phi_H$ ($r=0$)")
+    ax.set_title(r"(e) $\Delta\hat{n}/\langle\hat{n}\rangle$ vs. $\Delta\phi_H$ ($r=0$)")
     ax.legend(loc="center right", bbox_to_anchor=(0.99, 0.62), fontsize=7.0,
               frameon=True, framealpha=0.92, handlelength=1.7, labelspacing=0.22, borderpad=0.3)
     ax.grid(True)
@@ -359,9 +359,9 @@ def make_fig3_squeezed(n_sp_air: float, G_nominal: float) -> None:
     phi_pia, pq_pia = husimi_q_phase_dist_gaussian(m_pia, V_pia0)
     phi_air, pq_air = husimi_q_phase_dist_gaussian(m_air, V_air0)
 
-    ax.plot(phi_in * 1e3, pq_in * 1e-3, color="k", lw=2.2, label="Input ($G=1$)")
+    ax.plot(phi_in * 1e3, pq_in * 1e-3, color="k", lw=2.2, label="Input ($G=1.0$)")
     ax.plot(phi_pia * 1e3, pq_pia * 1e-3, color="#2ca02c", ls="--", lw=1.8, label="Ideal PIA (inv.)")
-    ax.plot(phi_air * 1e3, pq_air * 1e-3, color="#d62728", lw=2.0, label=r"$\mathrm{N}_2^+$ air ($2.1\times$)")
+    ax.plot(phi_air * 1e3, pq_air * 1e-3, color="#d62728", lw=2.0, label=r"$\mathrm{N}_2^+$ air ($2.10\times$)")
     ax.set_xlim(-2.0, 2.0)
     ax.set_ylim(0.0, 1.72)
     ax.set_xlabel(r"Phase offset $\phi-\phi_0$ (mrad)")
@@ -391,7 +391,7 @@ def make_fig4_cat_wigner(n_sp_air: float) -> None:
     ch_air = ChannelParams(G=1.08, N_add=n_sp_air * 0.08, phi_rot=-0.20)
 
     for col_idx, (ax, ch, title) in enumerate([
-        (axes[0, 0], ch_in, r"(a) Input cat ($G=1$)"),
+        (axes[0, 0], ch_in, r"(a) Input cat ($G=1.00$)"),
         (axes[0, 1], ch_pia, r"(b) Ideal PIA ($G=1.08$)"),
         (axes[0, 2], ch_air, r"(c) $\mathrm{N}_2^+$ air ($G=1.08$)"),
     ]):
@@ -403,9 +403,9 @@ def make_fig4_cat_wigner(n_sp_air: float) -> None:
         ax.set_ylim(-3.2, 3.2)
         ax.set_aspect("equal")
         ax.set_title(title)
-        ax.set_xlabel(r"$\mathrm{Re}\,\alpha$")
+        ax.set_xlabel(r"$x = \mathrm{Re}\,\alpha$")
         if col_idx == 0:
-            ax.set_ylabel(r"$\mathrm{Im}\,\alpha$")
+            ax.set_ylabel(r"$p = \mathrm{Im}\,\alpha$")
         else:
             ax.set_yticklabels([])
         ax.text(
@@ -417,6 +417,8 @@ def make_fig4_cat_wigner(n_sp_air: float) -> None:
         tick_v = np.floor(vmax * 100.0) / 100.0
         cbar.set_ticks([-tick_v, 0.0, tick_v])
         cbar.ax.tick_params(labelsize=7.5, length=2.0)
+        if col_idx == 2:
+            cbar.set_label(r"$W(x,p)$", fontsize=8.0, labelpad=2.0)
 
     # (d) Decoherence curves vs G
     G_s = np.linspace(1.0, 2.0, 51)
@@ -473,7 +475,7 @@ def make_fig4_cat_wigner(n_sp_air: float) -> None:
     ax = axes[1, 2]
     ax.plot(obs_in["phi_grid"], obs_in["P_PB"], "#1f77b4", ls="--", lw=1.7, label="Input cat")
     ax.plot(obs_out["phi_grid"], obs_out["P_PB"], "#d62728", lw=1.9,
-            label=rf"$\mathrm{{N}}_2^+$ ($G={G_fk:.2f}, \phi_{{\mathrm{{rot}}}}=-0.25$)")
+            label=rf"$\mathrm{{N}}_2^+$ ($G={G_fk:.2f}, \phi_{{\mathrm{{rot}}}}=-0.25\,\mathrm{{rad}}$)")
     ax.set_xlim(-np.pi, np.pi)
     ax.set_xticks([-np.pi, -0.5 * np.pi, 0.0, 0.5 * np.pi, np.pi])
     ax.set_xticklabels([r"$-\pi$", r"$-\pi/2$", r"$0$", r"$\pi/2$", r"$\pi$"])
@@ -528,29 +530,31 @@ def make_fig5_validation_sat(n_sp_air: float) -> None:
     ax = axes[0]
     ax.plot(x_pde, W_an[:, j_mid], "k-", lw=2.0, label="Analytical FP")
     ax.plot(x_pde[::6], W_pde[::6, j_mid], "o", color="#d62728", ms=3.8,
-            label=r"2D PDE ($L_2=5.8\times 10^{-12}$)")
+            label=rf"2D PDE ($L_2={l2_err:.2e}$)".replace("e-12", r"\times 10^{-12}"))
     ax.plot(x_fock_pts, W_fock_pts, "^", color="#1f77b4", ms=4.5, mfc="none", mew=1.2,
             label="Fock GKSL")
     ax.set_xlim(-4.5, 8.8)
     ax.set_ylim(-0.004, 0.148)
-    ax.set_xlabel(r"$\mathrm{Re}\,\alpha$")
+    ax.set_xlabel(r"$x = \mathrm{Re}\,\alpha$")
     ax.set_ylabel(r"$W(x, p_{\max})$")
     ax.set_title("(a) Three-way solver validation")
-    ax.legend(loc="upper left", fontsize=6.8, frameon=True, framealpha=0.92,
+    ax.legend(loc="upper left", fontsize=6.7, frameon=True, framealpha=0.92,
               handlelength=1.4, labelspacing=0.22, borderpad=0.28)
     ax.grid(True)
 
-    # (b) Exact purity-loss regimes (Analytical vs Fock GKSL)
+    # (b) Exact purity-loss regimes at matched net gain g0 = 0.50 (Analytical vs Fock GKSL)
     ax = axes[1]
-    z_pts = np.linspace(0.0, 0.6, 13)
-    ket_c = fock_coherent_ket(2.0, 60)
+    z_pts = np.linspace(0.0, 0.8, 9)
+    ket_c = fock_coherent_ket(2.0, 80)
     rho_c0 = np.outer(ket_c, ket_c.conj())
+    g0_ref = 0.50
     regimes = [
-        (0.0, 1.5, "#2ca02c", "-", r"Pure loss ($\alpha_A=0$)"),
-        (1.5, 0.0, "#1f77b4", "--", r"Pure inv. ($\alpha_B=0$)"),
-        (2.0, 1.5, "#d62728", "-", r"Partial inv. ($\mathrm{N}_2^+$)"),
+        (0.0, g0_ref, "#2ca02c", "-", r"Pure loss ($\alpha_A=0$)"),
+        (g0_ref, 0.0, "#1f77b4", "--", r"Pure inv. ($n_{\mathrm{sp}}=1$)"),
+        (n_sp_air * g0_ref, (n_sp_air - 1.0) * g0_ref, "#d62728", "-",
+         rf"Partial inv. ($n_{{\mathrm{{sp}}}}={n_sp_air:.2f}$)"),
     ]
-    z_dense = np.linspace(0.0, 0.6, 100)
+    z_dense = np.linspace(0.0, 0.8, 120)
     for aA_r, aB_r, col, ls, lbl in regimes:
         p_an = [1.0 / (1.0 + 2.0 * uniform_channel(aA_r, aB_r, z).N_add) for z in z_dense]
         ax.plot(z_dense, p_an, color=col, ls=ls, lw=1.9, label=lbl)
@@ -563,13 +567,13 @@ def make_fig5_validation_sat(n_sp_air: float) -> None:
                 p_fk.append(float(np.real(np.trace(rf @ rf))))
         ax.plot(z_pts[::2], p_fk, "o", color=col, ms=4.0, mfc="white", mew=1.2)
 
-    ax.set_xlim(0.0, 0.6)
+    ax.set_xlim(0.0, 0.8)
     ax.set_ylim(0.0, 1.08)
     ax.set_xlabel("Dimensionless coordinate $z$")
     ax.set_ylabel(r"Purity $\mathcal{P}(z)=\mathrm{Tr}(\hat{\rho}_F^2)$")
-    ax.set_title("(b) Purity theorem vs. Fock GKSL")
-    ax.legend(loc="lower left", fontsize=7.0, frameon=True, framealpha=0.92,
-              handlelength=1.7, labelspacing=0.22, borderpad=0.28)
+    ax.set_title(r"(b) Purity theorem ($g_0=0.50$)")
+    ax.legend(loc="center right", bbox_to_anchor=(0.99, 0.45), fontsize=6.7, frameon=True, framealpha=0.92,
+              handlelength=1.6, labelspacing=0.22, borderpad=0.28)
     ax.grid(True)
 
     # (c) Linear weak-seed FP vs Carmichael Ch. 7 gain-saturated laser FP
@@ -598,7 +602,7 @@ def make_fig5_validation_sat(n_sp_air: float) -> None:
 
     ax.set_xlim(-1.0, 8.8)
     ax.set_ylim(0.0, 0.245)
-    ax.set_xlabel(r"Radial quadrature $\mathrm{Re}\,\alpha$ ($p=0$)")
+    ax.set_xlabel(r"$x = \mathrm{Re}\,\alpha$ ($p=0$)")
     ax.set_ylabel(r"$W(x, 0)$")
     ax.set_title("(c) Linear vs. Carmichael sat. FP")
     ax.legend(loc="upper right", fontsize=7.0, frameon=True, framealpha=0.92,

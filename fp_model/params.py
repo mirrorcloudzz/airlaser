@@ -101,13 +101,12 @@ class N2PlusParams:
         )
     )
 
-    # Mode volume V (m^3) linking electric field peak amplitude to photon amplitude alpha:
-    # For quantized traveling field E_hat = E_0 * (a exp(-iwt) + a^dag exp(iwt)) with
-    # E_0 = sqrt(hbar * omega_s / (2 * eps0 * V)), the classical envelope satisfies
-    # E_peak = 2 * E_0 * |alpha| = sqrt(2 * hbar * omega_s / (eps0 * V)) * |alpha|,
-    # ensuring exact electromagnetic energy match 0.5 * eps0 * E_peak^2 * V = hbar * omega_s * |alpha|^2.
-    # Calibrated so I_seed = 2.2e12 W/m^2 (E_peak = 4.071e7 V/m) -> |alpha_0| = 2439.48.
-    mode_volume: float = 4.028e-16
+    # Mode volume V (m^3) of the quantized 391-nm mode (angular frequency omega_51 = omega_3):
+    # For E_hat = E_0 * (a exp(-iwt) + a^dag exp(iwt)) with E_0 = sqrt(hbar*omega_51/(2*eps0*V)),
+    # the classical envelope satisfies E_{s,0} = 2*E_0*|alpha| = sqrt(2*hbar*omega_51/(eps0*V))*|alpha|,
+    # matching electromagnetic energy 0.5*eps0*E_{s,0}^2*V = hbar*omega_51*|alpha|^2 exactly.
+    # Calibrated so I_seed = 2.2e12 W/m^2 (E_{s,0} = 4.071e7 V/m) -> |alpha_0| = 2439.48.
+    mode_volume: float = 4.1221e-16
 
     @property
     def I_p_J(self) -> float:
@@ -142,8 +141,8 @@ class N2PlusParams:
 
     @property
     def E_vac_seed(self) -> float:
-        """Single-photon vacuum field amplitude sqrt(hbar*omega_s / (2*eps0*V)) (V/m)."""
-        return float(np.sqrt(HBAR * self.omega_s / (2.0 * EPS0 * self.mode_volume)))
+        """Single-photon vacuum field amplitude sqrt(hbar*omega_51 / (2*eps0*V)) (V/m)."""
+        return float(np.sqrt(HBAR * self.omega_3 / (2.0 * EPS0 * self.mode_volume)))
 
     @property
     def alpha_seed_nominal(self) -> float:

@@ -44,7 +44,7 @@ $$\beta_{\mathrm{disp}}(z) = \frac{\Delta}{2\gamma_\perp}[\alpha_A(z) - \alpha_B
 
 **Mean-field consistency with semiclassical Maxwell–Bloch Eq. (5)**:
 $$\frac{d\langle \hat{a}\rangle}{dz} = \left[\frac{\alpha_A(z)-\alpha_B(z)}{2} + i\beta_{\mathrm{disp}}(z)\right]\langle \hat{a}\rangle + \xi(z),$$
-which reproduces $\partial_z E_s = i\frac{2\pi n P_{B,\mathrm{eff}}}{\epsilon_0 \lambda_{51}}\rho_{51}$ identically for $E_s = 2\mathcal{E}_0 \langle\hat{a}\rangle$ (consistent with $\frac{1}{2}\epsilon_0 |E_s|^2 V = \hbar\omega_s|\langle\hat{a}\rangle|^2$).
+which reproduces $\partial_z E_s = i\frac{2\pi n P_{B,\mathrm{eff}}}{\epsilon_0 \lambda_{51}}\rho_{51}$ identically for $E_s = 2\mathcal{E}_0 \langle\hat{a}\rangle$ (consistent with $\frac{1}{2}\epsilon_0 |E_s|^2 V = \hbar\omega_{51}|\langle\hat{a}\rangle|^2$).
 
 **Exact Purity-Loss Theorem (Replacing Appendix A Eq. 29)**:
 $$\frac{d\mathcal{P}}{dz} = \frac{d}{dz}\mathrm{Tr}(\hat{\rho}_F^2) = -(\alpha_A + \alpha_B)\,\mathrm{Tr}\!\left([\hat{\rho}_F, \hat{a}][\hat{a}^\dagger, \hat{\rho}_F]\right) - (\alpha_A - \alpha_B)\,\mathcal{P}.$$
@@ -81,8 +81,8 @@ For a uniform medium, $N_{\mathrm{add}} = n_{\mathrm{sp}}(G-1)$.
    $$G e^{-2r} + 2\Sigma_0 < 1 \iff G < 1 + \frac{1 - e^{-2r}}{2n_{\mathrm{sp}} - 1 + e^{-2r}} \le 1 + \frac{1}{2n_{\mathrm{sp}}-1}.$$
 
 2. **Even Schrödinger cat state** $|\psi_{\mathrm{cat}}\rangle = \mathcal{N}(|\gamma\rangle + |-\gamma\rangle)$ ($\gamma \in \mathbb{R}$, $\mathcal{N}^2 = [2(1+e^{-2\gamma^2})]^{-1}$):
-   Exact output Wigner function (with $v = \frac{1}{2} + N_{\mathrm{add}}$, $\tilde{\alpha} = \alpha - \alpha_{\mathrm{coh}}$, $\bar{\gamma} = \kappa\gamma$):
-   $$W_{\mathrm{out}}^{\mathrm{cat}}(\alpha) = \frac{\mathcal{N}^2}{\pi v}\left\{ e^{-\frac{|\tilde{\alpha}-\bar{\gamma}|^2}{v}} + e^{-\frac{|\tilde{\alpha}+\bar{\gamma}|^2}{v}} + 2\exp\!\left[-2\gamma^2\frac{2\Sigma_0}{1+2N_{\mathrm{add}}}\right] e^{-\frac{|\tilde{\alpha}|^2}{v}} \cos\!\left(\frac{2\sqrt{G}\gamma}{v}\,\mathrm{Im}\!\left(e^{-i\phi_{\mathrm{rot}}}\tilde{\alpha}\right)\right) \right\}.$$
+   Exact output Wigner function (with $\eta = \frac{1}{2} + N_{\mathrm{add}}$, $\tilde{\alpha} = \alpha - \alpha_{\mathrm{coh}}$, $\bar{\gamma} = \kappa\gamma$):
+   $$W_{\mathrm{out}}^{\mathrm{cat}}(\alpha) = \frac{\mathcal{N}^2}{\pi \eta}\left\{ e^{-\frac{|\tilde{\alpha}-\bar{\gamma}|^2}{\eta}} + e^{-\frac{|\tilde{\alpha}+\bar{\gamma}|^2}{\eta}} + 2\exp\!\left[-2\gamma^2\frac{2\Sigma_0}{1+2N_{\mathrm{add}}}\right] e^{-\frac{|\tilde{\alpha}|^2}{\eta}} \cos\!\left(\frac{2\sqrt{G}\gamma}{\eta}\,\mathrm{Im}\!\left(e^{-i\phi_{\mathrm{rot}}}\tilde{\alpha}\right)\right) \right\}.$$
    The fringe-visibility decay factor $\exp\!\left[-2\gamma^2\frac{(2n_{\mathrm{sp}}-1)(G-1)}{1+2n_{\mathrm{sp}}(G-1)}\right]$ directly exposes the excess decoherence caused by $n_{\mathrm{sp}} > 1$ compared to an ideal quantum-limited amplifier ($n_{\mathrm{sp}}=1$).
 
 #### 2.5 Exact Operational Photon-Number vs. Optical-Phase Scaling Law
